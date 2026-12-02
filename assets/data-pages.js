@@ -204,9 +204,9 @@
     var steps = [
       { q: '中央値（第 2 四分位数）を選びなさい。', ans: f(q[1]), wrong: D.near(q[1], [s[Math.floor(pm)], s[Math.ceil(pm) + (n % 2 ? 1 : 0)], D.mean(s)]), memo: '中央値 ' + f(q[1]), mark: { at: pm, lab: '中央値' },
         hint: n + ' 個なので、真ん中は小さい方から ' + nth(pm) + 'です。' },
-      { q: '第 1 四分位数を選びなさい。', ans: f(q[0]), wrong: D.near(q[0], [inc1, q[1], s[Math.ceil(p1)], q[0] + 1]), memo: '第1四分位数 ' + f(q[0]), mark: { at: p1, lab: 'Q₁' }, tint: [0, h - 1],
+      { q: '第 1 四分位数を選びなさい。', ans: f(q[0]), wrong: D.near(q[0], [inc1, q[1], s[Math.ceil(p1)], q[0] + 1]), memo: '第1四分位数 ' + f(q[0]), mark: { at: p1, lab: '第1四分位数' }, tint: [0, h - 1],
         hint: '色のついた前半 ' + h + ' 個の中央値です' + (n % 2 ? '（真ん中の ' + f(q[1]) + ' は入れない）' : '') + '。' },
-      { q: '第 3 四分位数を選びなさい。', ans: f(q[2]), wrong: D.near(q[2], [inc3, q[1], s[Math.floor(p3)], q[2] - 1]), memo: '第3四分位数 ' + f(q[2]), mark: { at: p3, lab: 'Q₃' }, tint: [u0, n - 1],
+      { q: '第 3 四分位数を選びなさい。', ans: f(q[2]), wrong: D.near(q[2], [inc3, q[1], s[Math.floor(p3)], q[2] - 1]), memo: '第3四分位数 ' + f(q[2]), mark: { at: p3, lab: '第3四分位数' }, tint: [u0, n - 1],
         hint: '色のついた後半 ' + h + ' 個の中央値です' + (n % 2 ? '（真ん中の ' + f(q[1]) + ' は入れない）' : '') + '。' },
       { q: '最小値を選びなさい。', ans: f(mn), wrong: D.near(mn, [s[1], mx, q[0]]), memo: '最小値 ' + f(mn), hint: 'いちばん小さい値です。' },
       { q: '最大値を選びなさい。', ans: f(mx), wrong: D.near(mx, [s[n - 2], mn, q[2]]), memo: '最大値 ' + f(mx), hint: 'いちばん大きい値です。' },

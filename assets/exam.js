@@ -588,8 +588,8 @@
     var pool = uniq(so.concat([med, so[2], so[3], (so[0] + so[1]) / 2, (so[4] + so[5]) / 2]).map(function (v) { return f(v); }));
     var opts = function (ans, extra) { return shuffle(uniq(extra.map(function (v) { return f(v); }).concat(shuffle(pool))).filter(function (v) { return v !== f(ans); })).slice(0, 5).map(function (v) { return v + u; }); };
     var steps = [
-      { q: '第1四分位数を選びなさい。', ans: f(q1) + u, wrong: opts(q1, [(so[0] + so[1]) / 2, so[2], mn]), memo: '第1四分位数 ' + q1 + u, mark: { at: 1, lab: 'Q₁' }, tint: [0, 2], hint: '色のついた前半 3 個の中央値が第1四分位数。' },
-      { q: '第3四分位数を選びなさい。', ans: f(q3) + u, wrong: opts(q3, [(so[4] + so[5]) / 2, so[3], mx]), memo: '第3四分位数 ' + q3 + u, mark: { at: 4, lab: 'Q₃' }, tint: [3, 5], hint: '色のついた後半 3 個の中央値が第3四分位数。' },
+      { q: '第1四分位数を選びなさい。', ans: f(q1) + u, wrong: opts(q1, [(so[0] + so[1]) / 2, so[2], mn]), memo: '第1四分位数 ' + q1 + u, mark: { at: 1, lab: '第1四分位数' }, tint: [0, 2], hint: '色のついた前半 3 個の中央値が第1四分位数。' },
+      { q: '第3四分位数を選びなさい。', ans: f(q3) + u, wrong: opts(q3, [(so[4] + so[5]) / 2, so[3], mx]), memo: '第3四分位数 ' + q3 + u, mark: { at: 4, lab: '第3四分位数' }, tint: [3, 5], hint: '色のついた後半 3 個の中央値が第3四分位数。' },
       { q: '最小値を選びなさい。', ans: f(mn) + u, wrong: opts(mn, [mx, q1]), memo: '最小値 ' + mn + u, hint: 'いちばん小さい値。' },
       { q: '最大値を選びなさい。', ans: f(mx) + u, wrong: opts(mx, [mn, q3]), memo: '最大値 ' + mx + u, hint: 'いちばん大きい値。' }
     ];
