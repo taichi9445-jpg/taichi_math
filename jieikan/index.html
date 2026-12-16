@@ -1,0 +1,5320 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8fa">
+<title>自衛官候補生 数学｜大問11〜20 練習クイズ</title>
+<meta name="description" content="自衛官候補生の数学を1回10問で練習。全100問の解説・公式メモつき。分野別練習とまちがえた問題の復習もできます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath fill='%23008980' d='M20 0 39 7V21Q39 34 20 44Q1 34 1 21V7Z'/%3E%3Cpath fill='white' d='m20 7 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#152f48;--muted:#526879;--teal:#007e73;--line:#dce6eb;--pink:#bb1466;--paper:#f5f8fa;--shade:0 3px 9px #233f5510;--radius:20px}
+body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform .15s}
+button:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+button:active:enabled{transform:scale(.98)}
+:focus-visible{outline:3px solid #0784cf;outline-offset:3px}
+main:focus,.feedback:focus{outline:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.65rem;line-height:1.45}
+h2{font-size:1.27rem}
+.icon{height:1.25em;width:1.25em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.wrap{width:min(840px,92%);margin:auto}
+header{background:white;border-bottom:1px solid #e6edf1}
+.top,.sub,#brand,.pair,.primary,.secondary,.sectiontitle,.card,.verdict,.memo h3,.tag{display:flex;align-items:center}
+.top,.pair{justify-content:space-between;gap:8px}
+.top{min-height:76px}
+#brand{font-size:1.28rem;font-weight:800;gap:10px;letter-spacing:.03em;min-height:46px}
+#brand .icon{height:39px;width:36px}
+#brand span,.sectiontitle .icon,.memo h3{color:var(--teal)}
+.sub{min-height:44px;gap:6px;color:var(--muted);font-size:.94rem}
+main.wrap{padding:32px 0 calc(50px + env(safe-area-inset-bottom))}
+#warning{background:#fff2d8;padding:12px}
+.hero{position:relative;isolation:isolate;background:#def7f5;border-radius:24px;overflow:hidden;padding:42px;min-height:270px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.scene{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+.hero h1{font-size:clamp(2rem,5.7vw,2.82rem);font-weight:900;line-height:1.25;letter-spacing:-.03em}
+.hero h1 b{font-size:1.24em;color:var(--teal);font-family:Arial,sans-serif;font-weight:800;margin-right:3px}
+.hero p{margin:6px 0 24px;color:#36576a;font-weight:600;font-size:1.1rem}
+.primary,.secondary{min-height:56px;padding:10px 20px;gap:9px;justify-content:center;width:100%;border-radius:14px;font-size:1.1rem}
+.primary{background:var(--teal);color:white;box-shadow:0 3px 0 #00685f}
+.secondary{background:white;color:var(--teal);border:1.5px solid #bad5d4}
+.hero .primary{width:auto;min-width:238px}
+.modes,.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 26px}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:white;box-shadow:var(--shade)}
+.card{text-align:left;gap:20px;padding:25px 28px}
+.card .icon{width:66px;height:66px}
+.card strong{display:block;font-size:1.3rem;line-height:1.5}
+.small{color:var(--muted);font-size:.94rem;font-weight:500}
+.card .small{display:block;margin-top:4px}
+.sectiontitle,.memo h3{gap:9px}
+.sectiontitle .icon{width:22px}
+#reset{font-weight:500;font-size:.875rem}
+.records{margin-top:10px;padding:22px 30px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.numbers>div+div{border-left:1px solid var(--line)}
+.num{font:bold 1.9rem/1.3 Arial,sans-serif}
+.unit{font-size:1rem;margin-left:4px}
+.numbers .small{margin-bottom:4px;display:block}
+.accent{color:var(--teal)}
+.meter{border-top:1px solid #e7edf0;margin-top:20px;padding-top:15px}
+.track,.step{background:#e8eef2;border-radius:6px;height:9px}
+.track{margin-top:9px}
+.track div{height:100%;background:#0da996;border-radius:6px}
+.foot{text-align:center;color:#637583;font-size:.85rem;margin-top:20px}
+.content{max-width:710px;margin:auto;overflow-wrap:anywhere}
+.fields{gap:12px}
+.topic{display:flex;align-items:center;gap:12px;text-align:left;padding:18px 14px;border-radius:14px;font-size:1.06rem}
+.topic small{display:block;color:var(--teal)}
+.tag{flex:none;color:#006d62;background:#ddf5f0;min-height:32px;padding:3px 10px;border-radius:9px;font-size:.945rem;font-weight:700}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:1.05rem;font-weight:700;line-height:1.4}
+.head .count{margin-left:auto;color:var(--muted);white-space:nowrap}
+.count b{color:var(--teal);font:bold 1.45rem Arial}
+.steps{display:flex;gap:5px;margin:14px 0 20px}
+.step{flex:1;height:7px}.steps:has(:nth-child(32)){gap:1px}
+.step.now{background:var(--teal)}
+.step.ok{background:#50bdae}
+.step.miss{background:#f49bb7}
+.question{padding:24px;font-size:1.22rem;line-height:1.78;margin-bottom:16px}
+.expression{font:1.6rem/1.5 "Times New Roman",serif;text-align:center;margin-top:12px}
+.q19 .expression,.q20 .expression{font:inherit;text-align:left}
+.q20 .expression{font-weight:600}
+.q13 .value{font-size:1.15rem}
+i,sup,sub,.fr,.sq,.cmb,.q11 .value,.q12 .value,.q14 .value{font-family:"Times New Roman","Yu Mincho",serif}
+sup,sub{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.14;margin:.16em .12em;font-weight:400}
+.nu,.de{padding:.07em .18em}
+.nu{border-bottom:1.4px solid}
+.sq{display:inline-block;white-space:nowrap;line-height:1.06;position:relative;padding-left:.58em}
+.rs{position:absolute;inset:0 auto 0 0;width:.58em;text-indent:-50em;overflow:hidden}
+.rs::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(0 59%,24% 50%,48% 80%,90% 0,100% 0,53% 100%,18% 61%,0 65%)}
+.rad{display:inline-block;border-top:1.2px solid;padding:0 .06em}
+.cmb{white-space:nowrap}
+.figure{display:block;width:min(100%,310px);height:auto;margin:12px auto 0;font:20px "Times New Roman",serif;fill:var(--ink)}
+.triangle{width:234px;max-width:100%}
+.choices,.actions{display:grid;gap:11px}
+.option{display:flex;align-items:center;text-align:left;gap:18px;min-height:68px;padding:9px 20px;border-radius:15px;border:1.5px solid #d6e1e8;background:white;box-shadow:0 2px 3px #294f6610;font-weight:400;line-height:1.45}
+.index{font:bold 1.08rem Arial;color:#516a80;flex:none}
+.value{font-size:1.33rem;min-width:0;overflow-wrap:anywhere}
+.q11 .value,.q12 .value,.q14 .value{font-size:1.5rem}
+.option .mark{margin-left:auto;font-size:1.45rem;font-weight:bold}
+.option.right,.option.wrong{border-width:2px}
+.right{color:#00796b;background:#edfbf6;border-color:#119887}
+.wrong{color:#b42654;background:#fff3f6;border-color:#de658e}
+.feedback{margin-top:18px;padding:22px;font-size:1.15rem;scroll-margin-top:12px}
+.verdict{font-weight:800;gap:8px;font-size:1.3rem;background:none}
+.pink{color:var(--pink)}
+.answer{font-weight:700;font-size:1.18rem;margin:10px 0 12px}
+.explain>div+div,.memo>div+div{margin-top:5px}
+.memo{padding:14px 17px;background:#f6fbfa;border:1.5px solid #a9d8d2;border-radius:12px;margin-top:18px;font-size:1.025rem}
+.memo h3{font-size:1.05rem;margin-bottom:6px}
+.next{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 18%);z-index:1}
+main.wrap:has(.next){padding-bottom:0}
+.result{text-align:center;padding:24px;margin-bottom:22px}
+.result h1{margin:8px auto;font-size:1.7rem}
+.result b{font:bold 2.3rem Arial;color:var(--teal);margin:0 .1em}
+.actions{margin-top:20px;gap:15px}
+details{margin:12px 0;padding:0 16px}
+summary{cursor:pointer;padding:14px 0;font-weight:700}
+details .feedback{padding:0 0 14px;border:none;box-shadow:none}
+details .question{padding:0;font-size:1rem}
+dialog{border:0;border-radius:20px;width:min(92%,410px);padding:24px;color:inherit;box-shadow:0 20px 50px #17375024}
+dialog p{margin-top:12px}
+dialog::backdrop{background:#10273975}
+.danger{background:#b6244a;box-shadow:none}
+@media(hover:hover){
+ .primary:hover{filter:brightness(.92)}
+ .card:hover,.topic:hover,.option:enabled:hover,.secondary:hover{background:#f4fefd;border-color:#39ae9e}
+ .sub:hover{color:var(--teal)}
+}
+@media(max-width:850px){
+ .hero{min-height:240px;padding:30px}
+ .scene{right:-4%;height:auto;width:106%}
+ .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(125deg,#def7f5 32%,transparent 63%)}
+ .scene{mask-image:linear-gradient(transparent,#000 17%)}
+ .card{padding:20px;gap:14px}
+ .card .icon{width:54px;height:54px}
+}
+@media(max-width:650px){
+ .top{min-height:62px}
+ #brand{font-size:1.08rem;gap:6px}
+ #brand .icon{width:29px;height:33px}
+ .sub{font-size:.87rem;gap:4px}
+ main.wrap{padding-top:18px}
+ .hero{min-height:226px;border-radius:19px;padding:20px;justify-content:flex-start}
+ .hero h1{font-size:clamp(1.65rem,7.7vw,2.24rem)}
+ .hero p{font-size:.95rem;margin:5px 0 19px}
+ .hero .primary{min-width:0;font-size:1rem;padding:10px 16px;min-height:49px}
+ .scene{width:min(125%,690px);right:-5%}
+ .modes{gap:12px;margin:14px 0 20px}
+ .card{display:block;padding:16px 8px;text-align:center}
+ .card .icon{display:block;margin:0 auto 8px}
+ .card strong{font-size:1.1rem}
+ .card .small{font-size:.85rem}
+ .panel{border-radius:16px}
+ .records{padding:18px 12px;margin-top:5px}
+ .num{font-size:1.57rem}
+ .numbers .small{font-size:.88rem}
+ .meter{margin:16px 4px 0;padding-top:12px}
+ .meter .small{font-size:.875rem}
+ h2{font-size:1.13rem}
+ .foot{font-size:.8rem}
+ .fields{grid-template-columns:1fr;gap:9px;margin-top:14px}
+ .topic{padding:11px 14px}
+ .tag{padding:3px 8px;font-size:.89rem}
+ .head{font-size:1rem;gap:7px}
+ .steps{margin:10px 0 14px;gap:4px}
+ .question{padding:16px;font-size:1.14rem;line-height:1.65;margin-bottom:12px}
+ .expression{margin-top:8px}
+ .choices{gap:9px}
+ .option{padding:7px 14px;gap:13px;min-height:59px;border-radius:13px}
+ .value{font-size:1.22rem}
+ .q13 .value{font-size:1.06rem}
+ .feedback{font-size:1.08rem;padding:16px}
+ .memo{padding:12px;font-size:1rem}
+ .triangle{width:205px}
+}
+@media(max-width:360px){
+ .hero{padding:16px;min-height:208px}
+ .hero p{font-size:.88rem}
+ .hero .primary{padding:9px 11px;font-size:.935rem}
+ .head{font-size:.925rem}
+ .card .small{font-size:.79rem}
+ .modes{gap:9px}
+ .question,.feedback{padding:13px}
+ .option{padding:6px 11px;gap:10px}
+}
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="badge" viewBox="0 0 40 44">
+  <path fill="#00877e" stroke="none" d="M20 0 39 7V21Q39 34 20 44Q1 34 1 21V7Z"/>
+  <path fill="#fff" stroke="none" d="m20 6.5 2.6 5.5 6.1.9-4.4 4.3 1 6-5.3-2.9-5.3 2.9 1-6-4.4-4.3 6.1-.9Z"/>
+  <path d="m10 25 10 6 10-6" stroke="white" stroke-width="3"/>
+ </symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.1"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V4m7 16V9" stroke-width="4"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4.5q0-3 3-1.4l13 7.5q2.3 1.4 0 2.8L8 21q-3 1.6-3-1.5Z"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v10q0 1-1 1h-5v-8H9v8H4q-1 0-1-1Z"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-9h6m-6 4h5"/></symbol>
+ <symbol id="books" viewBox="0 0 72 72">
+  <g stroke="none"><path fill="#2760b2" d="M6 45v8q0 4 6 6l25 9 29-12V44L37 33Z"/>
+  <path fill="#eef8ff" d="m37 58 27-11q-2 3 0 7L37 65Z"/>
+  <path fill="#4f93f5" d="M6 45q0-2 4-4l25-9 31 12-29 13Z"/>
+  <path fill="#3a7adb" d="M10 30v10q0 4 5 5l24 9 26-12V31Z"/>
+  <path fill="#fff" d="m39 44 24-11q-2 3 0 7L39 51Z"/>
+  <path fill="#89c8ff" d="m10 30 28-11 27 12-26 12Z"/>
+  <path fill="#2d6ed2" d="M5 17v10q0 4 5 6l24 9 30-13V17Z"/>
+  <path fill="#e5f3ff" d="m34 31 28-12q-2 3 0 8L34 39Z"/>
+  <path fill="#529bff" d="M5 18q0-3 4-4L34 4l30 12-30 14Z"/>
+  <path fill="#91c9ff" d="m10 14 24 10 24-10 4 2-28 12L7 17Z"/>
+  <path fill="#ffbc40" d="m42 30 8-3v14l-4-2-4 5Z"/></g>
+  <path d="m11 23 15 6m-9 10 14 5m-18 9 15 5" stroke="#a7d7ff" stroke-width="2.8"/>
+ </symbol>
+ <symbol id="review" viewBox="0 0 72 72">
+  <g transform="rotate(-10,35,36)">
+   <rect stroke="none" fill="#e98a24" x="11" y="7" width="45" height="58" rx="6"/>
+   <rect stroke="none" fill="#ffb339" x="11" y="5" width="45" height="57" rx="6"/>
+   <rect stroke="none" fill="#fffaf0" x="17" y="11" width="33" height="45" rx="3"/>
+   <path stroke="#e4861f" stroke-width="3" d="M24 24h18M24 32h13M24 40h8"/>
+   <rect stroke="none" fill="#fc9237" x="24" y="3" width="20" height="11" rx="3"/>
+  </g>
+  <g transform="rotate(36,52,42)" stroke="none">
+   <rect fill="#ff7656" x="46" y="12" width="12" height="43" rx="4"/>
+   <path fill="#ffad32" d="M46 22h12v33l-6 12-6-12Z"/>
+   <path fill="#ff841d" d="M52 22h6v33h-6Z"/><path fill="#ffe2a6" d="M46 55h12l-6 12Z"/>
+   <path fill="#334963" d="m49 61 3 6 3-6Z"/><path fill="#e6f1f8" d="M46 19h12v5H46Z"/>
+  </g>
+ </symbol>
+</svg>
+<template id="landscape"><svg class="scene" viewBox="0 0 840 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x1=".2" y1=".7" x2="1" y2="0"><stop stop-color="#e0f8f5"/><stop offset="1" stop-color="#9ee4fa"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#def7f5"/><stop offset=".54" stop-color="#def7f5" stop-opacity="0"/></linearGradient>
+ <linearGradient id="slope" x2=".25" y2="1"><stop stop-color="#98df97"/><stop offset=".6" stop-color="#3db7a0"/><stop offset="1" stop-color="#1d9793"/></linearGradient>
+ <linearGradient id="light" x2=".2" y2="1"><stop stop-color="#c2ee94"/><stop offset="1" stop-color="#71d2a3"/></linearGradient>
+ <g id="fir"><path d="M0 0V-12M-9-5 0-24 9-5Z"/><path d="m-7-14 7-17 7 17M-5-22l5-14 5 14"/></g>
+ <g id="trees"><use href="#fir" transform="translate(0 2) scale(.8)"/><use href="#fir" x="11" y="-4"/><use href="#fir" transform="translate(23 2) scale(.66)"/></g>
+ <g id="cloud"><path fill="white" d="M0 0Q4-10 20-10C25-33 58-35 68-12Q87-16 93-5Q106-6 112 0Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h840v270H0z"/>
+<circle cx="574" cy="97" r="47" fill="#fff8c5"/>
+<g opacity=".86"><use href="#cloud" transform="translate(721 89) scale(1.25)"/><use href="#cloud" transform="translate(350 113) scale(1.1)"/><use href="#cloud" transform="translate(473 54) scale(.54)"/><use href="#cloud" transform="translate(534 117) scale(.65)"/></g>
+<path d="M0 230 183 166 227 186 314 133 353 158 433 107 476 128 524 88 590 148 640 129 700 152 777 96 841 131V271H0Z" fill="#96d7e6"/>
+<path d="m524 88-40 62 53-34 9 14 44 18Z M777 96l-14 29 27-7 51 13Z M433 107l-14 35 57-14Z" fill="#c4edf0"/>
+<path d="M0 206 147 184 224 208 337 162 392 176 475 135 504 150 560 124 636 165 730 145 794 119 841 145V271H0Z" fill="#62bdcc"/>
+<path d="M0 238Q151 162 256 209T486 174Q546 133 616 182L841 146V271H0Z" fill="#439fae"/>
+<g fill="#409aaa"><use href="#trees" transform="translate(490 187) scale(.7)"/><use href="#trees" transform="translate(521 171) scale(.55)"/><use href="#trees" transform="translate(450 208) scale(.77)"/></g>
+<path d="M-1 225Q95 185 225 204T400 221Q511 219 589 161Q652 120 680 117Q730 115 841 163V271H-1Z" fill="url(#slope)"/>
+<path fill="url(#light)" d="M326 269Q396 213 507 214Q547 213 599 173L660 132 694 119Q652 107 570 172Q504 210 409 215Z"/>
+<path fill="#249d91" d="M697 118Q724 121 774 140L841 142V271H570Q680 221 697 118Z"/>
+<path fill="#0a7f81" opacity=".68" d="m724 129 17 78 100-62v95l-205 31Q729 203 724 129Z"/>
+<path fill="#ffefb0" d="M418 271C485 207 588 225 647 189C676 171 579 172 626 146Q654 130 684 117L643 144C597 166 719 162 667 201C622 236 533 230 499 271Z"/>
+<path d="M683 117V40" stroke="#164c63" stroke-width="4" stroke-linecap="round"/>
+<path d="M685 43C707 31 726 61 750 46L740 65 750 79C720 94 712 65 685 77Z" fill="#ff6d48"/>
+<path d="M685 43Q700 37 716 46L685 77Z" fill="#ff8954"/>
+<circle cx="683" cy="39" r="4" fill="#164c63"/>
+<g fill="#107e7b"><use href="#trees" transform="translate(759 171) scale(1.32)"/><use href="#trees" transform="translate(800 186) scale(1.9)"/><use href="#trees" transform="translate(367 249) scale(1.55)"/></g>
+<path fill="#0f7776" d="M0 237Q221 198 415 271H0ZM600 271Q770 202 840 182V271Z"/>
+<g fill="#0b676a"><use href="#trees" transform="translate(690 262) scale(1.36)"/><use href="#trees" transform="translate(745 251) scale(2)"/><use href="#trees" transform="translate(810 244) scale(3)"/></g>
+<path fill="#095968" d="M675 271Q739 248 840 227V271Z"/>
+<g fill="#075561"><use href="#fir" transform="translate(807 270) scale(3.5)"/><use href="#fir" transform="translate(752 285) scale(2.28)"/><use href="#trees" transform="translate(623 284) scale(1.2)"/></g>
+<g stroke="#337884" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M555 39q8 0 12 6 4-8 12-9M605 65q6 0 9 4 3-6 9-6M450 80q5 0 8 4 2-6 8-6"/></g>
+<path fill="url(#mist)" d="M0 0h840v270H0z"/>
+</svg>
+</template>
+<header><div class="wrap top">
+ <button id="brand" aria-label="自衛官候補生 数学 ホーム"><svg class="icon"><use href="#badge"/></svg>自衛官候補生 <span>数学</span></button>
+ <button id="nav" class="sub"></button>
+</div></header>
+<div id="warning" class="wrap" role="alert" hidden>このブラウザでは記録を保存できません。ページを閉じると記録が消えます。</div>
+<main id="app" class="wrap" tabindex="-1"></main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<noscript>練習にはJavaScriptを有効にしてください。</noscript>
+<script id="data" type="application/json">[
+ {
+  "id": "11-s01",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式1（2乗になる形・＋）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²＋8x＋16"
+  ],
+  "選択肢": [
+   "(x＋3)²",
+   "(x＋4)²",
+   "(x＋5)²",
+   "(x＋6)²",
+   "(x＋7)²"
+  ],
+  "正解": 2,
+  "解説": [
+   "x²＋8x＋16",
+   "＝x²＋2・4x＋4²",
+   "＝(x＋4)²　（公式1）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋8<i>x</i>＋16"
+   ],
+   "選択肢": [
+    "(<i>x</i>＋3)<sup>2</sup>",
+    "(<i>x</i>＋4)<sup>2</sup>",
+    "(<i>x</i>＋5)<sup>2</sup>",
+    "(<i>x</i>＋6)<sup>2</sup>",
+    "(<i>x</i>＋7)<sup>2</sup>"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>＋8<i>x</i>＋16",
+    "＝<i>x</i><sup>2</sup>＋2・4<i>x</i>＋4<sup>2</sup>",
+    "＝(<i>x</i>＋4)<sup>2</sup>　（公式1）"
+   ]
+  }
+ },
+ {
+  "id": "11-s02",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式2（2乗になる形・−）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²−6x＋9"
+  ],
+  "選択肢": [
+   "(x−1)²",
+   "(x−2)²",
+   "(x−3)²",
+   "(x−4)²",
+   "(x−5)²"
+  ],
+  "正解": 3,
+  "解説": [
+   "x²−6x＋9",
+   "＝x²−2・3x＋3²",
+   "＝(x−3)²　（公式2）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−6<i>x</i>＋9"
+   ],
+   "選択肢": [
+    "(<i>x</i>−1)<sup>2</sup>",
+    "(<i>x</i>−2)<sup>2</sup>",
+    "(<i>x</i>−3)<sup>2</sup>",
+    "(<i>x</i>−4)<sup>2</sup>",
+    "(<i>x</i>−5)<sup>2</sup>"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−6<i>x</i>＋9",
+    "＝<i>x</i><sup>2</sup>−2・3<i>x</i>＋3<sup>2</sup>",
+    "＝(<i>x</i>−3)<sup>2</sup>　（公式2）"
+   ]
+  }
+ },
+ {
+  "id": "11-s03",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式3（和と差の積）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²−16"
+  ],
+  "選択肢": [
+   "(x＋4)(x−4)",
+   "(x＋5)(x−5)",
+   "(x＋6)(x−6)",
+   "(x＋7)(x−7)",
+   "(x＋8)(x−8)"
+  ],
+  "正解": 1,
+  "解説": [
+   "x²−16",
+   "＝x²−4²",
+   "＝(x＋4)(x−4)　（公式3）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−16"
+   ],
+   "選択肢": [
+    "(<i>x</i>＋4)(<i>x</i>−4)",
+    "(<i>x</i>＋5)(<i>x</i>−5)",
+    "(<i>x</i>＋6)(<i>x</i>−6)",
+    "(<i>x</i>＋7)(<i>x</i>−7)",
+    "(<i>x</i>＋8)(<i>x</i>−8)"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−16",
+    "＝<i>x</i><sup>2</sup>−4<sup>2</sup>",
+    "＝(<i>x</i>＋4)(<i>x</i>−4)　（公式3）"
+   ]
+  }
+ },
+ {
+  "id": "11-s04",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式4（たして・かけて）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²＋5x＋4"
+  ],
+  "選択肢": [
+   "(x−1)(x−4)",
+   "(x＋1)(x−4)",
+   "(x＋1)(x＋4)",
+   "(x−1)(x＋4)",
+   "(x＋2)(x＋3)"
+  ],
+  "正解": 3,
+  "解説": [
+   "たして5、かけて4になる2つの数は　1と4",
+   "x²＋5x＋4",
+   "＝x²＋(1＋4)x＋1・4",
+   "＝(x＋1)(x＋4)　（公式4）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋5<i>x</i>＋4"
+   ],
+   "選択肢": [
+    "(<i>x</i>−1)(<i>x</i>−4)",
+    "(<i>x</i>＋1)(<i>x</i>−4)",
+    "(<i>x</i>＋1)(<i>x</i>＋4)",
+    "(<i>x</i>−1)(<i>x</i>＋4)",
+    "(<i>x</i>＋2)(<i>x</i>＋3)"
+   ],
+   "解説": [
+    "たして5、かけて4になる2つの数は　1と4",
+    "<i>x</i><sup>2</sup>＋5<i>x</i>＋4",
+    "＝<i>x</i><sup>2</sup>＋(1＋4)<i>x</i>＋1・4",
+    "＝(<i>x</i>＋1)(<i>x</i>＋4)　（公式4）"
+   ]
+  }
+ },
+ {
+  "id": "11-s05",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式1（2乗になる形・＋）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²＋12x＋36"
+  ],
+  "選択肢": [
+   "(x＋2)²",
+   "(x＋3)²",
+   "(x＋4)²",
+   "(x＋5)²",
+   "(x＋6)²"
+  ],
+  "正解": 5,
+  "解説": [
+   "x²＋12x＋36",
+   "＝x²＋2・6x＋6²",
+   "＝(x＋6)²　（公式1）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋12<i>x</i>＋36"
+   ],
+   "選択肢": [
+    "(<i>x</i>＋2)<sup>2</sup>",
+    "(<i>x</i>＋3)<sup>2</sup>",
+    "(<i>x</i>＋4)<sup>2</sup>",
+    "(<i>x</i>＋5)<sup>2</sup>",
+    "(<i>x</i>＋6)<sup>2</sup>"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>＋12<i>x</i>＋36",
+    "＝<i>x</i><sup>2</sup>＋2・6<i>x</i>＋6<sup>2</sup>",
+    "＝(<i>x</i>＋6)<sup>2</sup>　（公式1）"
+   ]
+  }
+ },
+ {
+  "id": "11-s06",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式4（たして・かけて）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²−7x＋10"
+  ],
+  "選択肢": [
+   "(x＋2)(x＋5)",
+   "(x−2)(x−5)",
+   "(x−2)(x＋5)",
+   "(x＋2)(x−5)",
+   "(x＋1)(x＋10)"
+  ],
+  "正解": 2,
+  "解説": [
+   "たして−7、かけて10になる2つの数は　−2と−5",
+   "x²−7x＋10",
+   "＝x²＋{(−2)＋(−5)}x＋(−2)・(−5)",
+   "＝(x−2)(x−5)　（公式4）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−7<i>x</i>＋10"
+   ],
+   "選択肢": [
+    "(<i>x</i>＋2)(<i>x</i>＋5)",
+    "(<i>x</i>−2)(<i>x</i>−5)",
+    "(<i>x</i>−2)(<i>x</i>＋5)",
+    "(<i>x</i>＋2)(<i>x</i>−5)",
+    "(<i>x</i>＋1)(<i>x</i>＋10)"
+   ],
+   "解説": [
+    "たして−7、かけて10になる2つの数は　−2と−5",
+    "<i>x</i><sup>2</sup>−7<i>x</i>＋10",
+    "＝<i>x</i><sup>2</sup>＋{(−2)＋(−5)}<i>x</i>＋(−2)・(−5)",
+    "＝(<i>x</i>−2)(<i>x</i>−5)　（公式4）"
+   ]
+  }
+ },
+ {
+  "id": "11-s07",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式3（和と差の積）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²−49"
+  ],
+  "選択肢": [
+   "(x＋4)(x−4)",
+   "(x＋5)(x−5)",
+   "(x＋6)(x−6)",
+   "(x＋7)(x−7)",
+   "(x＋8)(x−8)"
+  ],
+  "正解": 4,
+  "解説": [
+   "x²−49",
+   "＝x²−7²",
+   "＝(x＋7)(x−7)　（公式3）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−49"
+   ],
+   "選択肢": [
+    "(<i>x</i>＋4)(<i>x</i>−4)",
+    "(<i>x</i>＋5)(<i>x</i>−5)",
+    "(<i>x</i>＋6)(<i>x</i>−6)",
+    "(<i>x</i>＋7)(<i>x</i>−7)",
+    "(<i>x</i>＋8)(<i>x</i>−8)"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−49",
+    "＝<i>x</i><sup>2</sup>−7<sup>2</sup>",
+    "＝(<i>x</i>＋7)(<i>x</i>−7)　（公式3）"
+   ]
+  }
+ },
+ {
+  "id": "11-s08",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式4（たして・かけて）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²＋x−12"
+  ],
+  "選択肢": [
+   "(x＋4)(x−3)",
+   "(x−4)(x＋3)",
+   "(x＋4)(x＋3)",
+   "(x−4)(x−3)",
+   "(x＋1)(x−12)"
+  ],
+  "正解": 1,
+  "解説": [
+   "たして1、かけて−12になる2つの数は　4と−3",
+   "x²＋x−12",
+   "＝x²＋{4＋(−3)}x＋4・(−3)",
+   "＝(x＋4)(x−3)　（公式4）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋<i>x</i>−12"
+   ],
+   "選択肢": [
+    "(<i>x</i>＋4)(<i>x</i>−3)",
+    "(<i>x</i>−4)(<i>x</i>＋3)",
+    "(<i>x</i>＋4)(<i>x</i>＋3)",
+    "(<i>x</i>−4)(<i>x</i>−3)",
+    "(<i>x</i>＋1)(<i>x</i>−12)"
+   ],
+   "解説": [
+    "たして1、かけて−12になる2つの数は　4と−3",
+    "<i>x</i><sup>2</sup>＋<i>x</i>−12",
+    "＝<i>x</i><sup>2</sup>＋{4＋(−3)}<i>x</i>＋4・(−3)",
+    "＝(<i>x</i>＋4)(<i>x</i>−3)　（公式4）"
+   ]
+  }
+ },
+ {
+  "id": "11-s09",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式2（2乗になる形・−）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²−8x＋16"
+  ],
+  "選択肢": [
+   "(x−2)²",
+   "(x−3)²",
+   "(x−4)²",
+   "(x−5)²",
+   "(x−6)²"
+  ],
+  "正解": 3,
+  "解説": [
+   "x²−8x＋16",
+   "＝x²−2・4x＋4²",
+   "＝(x−4)²　（公式2）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−8<i>x</i>＋16"
+   ],
+   "選択肢": [
+    "(<i>x</i>−2)<sup>2</sup>",
+    "(<i>x</i>−3)<sup>2</sup>",
+    "(<i>x</i>−4)<sup>2</sup>",
+    "(<i>x</i>−5)<sup>2</sup>",
+    "(<i>x</i>−6)<sup>2</sup>"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−8<i>x</i>＋16",
+    "＝<i>x</i><sup>2</sup>−2・4<i>x</i>＋4<sup>2</sup>",
+    "＝(<i>x</i>−4)<sup>2</sup>　（公式2）"
+   ]
+  }
+ },
+ {
+  "id": "11-s10",
+  "種類": "スマホ",
+  "大問": 11,
+  "分野": "因数分解",
+  "パターン": "公式4（たして・かけて）",
+  "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+  "式": [
+   "x²−4x−12"
+  ],
+  "選択肢": [
+   "(x−2)(x＋6)",
+   "(x＋2)(x＋6)",
+   "(x−2)(x−6)",
+   "(x＋1)(x−12)",
+   "(x＋2)(x−6)"
+  ],
+  "正解": 5,
+  "解説": [
+   "たして−4、かけて−12になる2つの数は　2と−6",
+   "x²−4x−12",
+   "＝x²＋{2＋(−6)}x＋2・(−6)",
+   "＝(x＋2)(x−6)　（公式4）"
+  ],
+  "公式メモ": [
+   "公式1：x²＋2ax＋a²＝(x＋a)²",
+   "公式2：x²−2ax＋a²＝(x−a)²",
+   "公式3：x²−a²＝(x＋a)(x−a)",
+   "公式4：x²＋(a＋b)x＋ab＝(x＋a)(x＋b)"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の式を因数分解した答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−4<i>x</i>−12"
+   ],
+   "選択肢": [
+    "(<i>x</i>−2)(<i>x</i>＋6)",
+    "(<i>x</i>＋2)(<i>x</i>＋6)",
+    "(<i>x</i>−2)(<i>x</i>−6)",
+    "(<i>x</i>＋1)(<i>x</i>−12)",
+    "(<i>x</i>＋2)(<i>x</i>−6)"
+   ],
+   "解説": [
+    "たして−4、かけて−12になる2つの数は　2と−6",
+    "<i>x</i><sup>2</sup>−4<i>x</i>−12",
+    "＝<i>x</i><sup>2</sup>＋{2＋(−6)}<i>x</i>＋2・(−6)",
+    "＝(<i>x</i>＋2)(<i>x</i>−6)　（公式4）"
+   ]
+  }
+ },
+ {
+  "id": "12-s01",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−1）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "2x＜3x＋4"
+  ],
+  "選択肢": [
+   "x＞4",
+   "x＜−4",
+   "x＞−4",
+   "x＜4",
+   "x＞−3"
+  ],
+  "正解": 3,
+  "解説": [
+   "2x＜3x＋4",
+   "2x−3x＜4",
+   "−x＜4",
+   "x＞−4　（−1でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "2<i>x</i>＜3<i>x</i>＋4"
+   ],
+   "選択肢": [
+    "<i>x</i>＞4",
+    "<i>x</i>＜−4",
+    "<i>x</i>＞−4",
+    "<i>x</i>＜4",
+    "<i>x</i>＞−3"
+   ],
+   "解説": [
+    "2<i>x</i>＜3<i>x</i>＋4",
+    "2<i>x</i>−3<i>x</i>＜4",
+    "−<i>x</i>＜4",
+    "<i>x</i>＞−4　（−1でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "12-s02",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−1）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "5x＋2＜6x"
+  ],
+  "選択肢": [
+   "x＞−2",
+   "x＜2",
+   "x＜−2",
+   "x＞3",
+   "x＞2"
+  ],
+  "正解": 5,
+  "解説": [
+   "5x＋2＜6x",
+   "5x−6x＜−2",
+   "−x＜−2",
+   "x＞2　（−1でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "5<i>x</i>＋2＜6<i>x</i>"
+   ],
+   "選択肢": [
+    "<i>x</i>＞−2",
+    "<i>x</i>＜2",
+    "<i>x</i>＜−2",
+    "<i>x</i>＞3",
+    "<i>x</i>＞2"
+   ],
+   "解説": [
+    "5<i>x</i>＋2＜6<i>x</i>",
+    "5<i>x</i>−6<i>x</i>＜−2",
+    "−<i>x</i>＜−2",
+    "<i>x</i>＞2　（−1でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "12-s03",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "正の数でわる",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "6x−1＞4x＋9"
+  ],
+  "選択肢": [
+   "x＞−5",
+   "x＞5",
+   "x＜5",
+   "x＜−5",
+   "x＞10"
+  ],
+  "正解": 2,
+  "解説": [
+   "6x−1＞4x＋9",
+   "6x−4x＞9＋1",
+   "2x＞10",
+   "x＞5　（正の数でわるので向きはそのまま）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "6<i>x</i>−1＞4<i>x</i>＋9"
+   ],
+   "選択肢": [
+    "<i>x</i>＞−5",
+    "<i>x</i>＞5",
+    "<i>x</i>＜5",
+    "<i>x</i>＜−5",
+    "<i>x</i>＞10"
+   ],
+   "解説": [
+    "6<i>x</i>−1＞4<i>x</i>＋9",
+    "6<i>x</i>−4<i>x</i>＞9＋1",
+    "2<i>x</i>＞10",
+    "<i>x</i>＞5　（正の数でわるので向きはそのまま）"
+   ]
+  }
+ },
+ {
+  "id": "12-s04",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "正の数でわる",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "5x＋3＜2x＋15"
+  ],
+  "選択肢": [
+   "x＜−4",
+   "x＞4",
+   "x＞−4",
+   "x＜4",
+   "x＜12"
+  ],
+  "正解": 4,
+  "解説": [
+   "5x＋3＜2x＋15",
+   "5x−2x＜15−3",
+   "3x＜12",
+   "x＜4　（正の数でわるので向きはそのまま）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "5<i>x</i>＋3＜2<i>x</i>＋15"
+   ],
+   "選択肢": [
+    "<i>x</i>＜−4",
+    "<i>x</i>＞4",
+    "<i>x</i>＞−4",
+    "<i>x</i>＜4",
+    "<i>x</i>＜12"
+   ],
+   "解説": [
+    "5<i>x</i>＋3＜2<i>x</i>＋15",
+    "5<i>x</i>−2<i>x</i>＜15−3",
+    "3<i>x</i>＜12",
+    "<i>x</i>＜4　（正の数でわるので向きはそのまま）"
+   ]
+  }
+ },
+ {
+  "id": "12-s05",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−2）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "x＋10＞3x"
+  ],
+  "選択肢": [
+   "x＜5",
+   "x＜−5",
+   "x＞5",
+   "x＞−5",
+   "x＜−10"
+  ],
+  "正解": 1,
+  "解説": [
+   "x＋10＞3x",
+   "x−3x＞−10",
+   "−2x＞−10",
+   "x＜5　（−2でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i>＋10＞3<i>x</i>"
+   ],
+   "選択肢": [
+    "<i>x</i>＜5",
+    "<i>x</i>＜−5",
+    "<i>x</i>＞5",
+    "<i>x</i>＞−5",
+    "<i>x</i>＜−10"
+   ],
+   "解説": [
+    "<i>x</i>＋10＞3<i>x</i>",
+    "<i>x</i>−3<i>x</i>＞−10",
+    "−2<i>x</i>＞−10",
+    "<i>x</i>＜5　（−2でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "12-s06",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−3）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "3x−4＜6x＋5"
+  ],
+  "選択肢": [
+   "x＞3",
+   "x＜−3",
+   "x＞−3",
+   "x＜3",
+   "x＞9"
+  ],
+  "正解": 3,
+  "解説": [
+   "3x−4＜6x＋5",
+   "3x−6x＜5＋4",
+   "−3x＜9",
+   "x＞−3　（−3でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "3<i>x</i>−4＜6<i>x</i>＋5"
+   ],
+   "選択肢": [
+    "<i>x</i>＞3",
+    "<i>x</i>＜−3",
+    "<i>x</i>＞−3",
+    "<i>x</i>＜3",
+    "<i>x</i>＞9"
+   ],
+   "解説": [
+    "3<i>x</i>−4＜6<i>x</i>＋5",
+    "3<i>x</i>−6<i>x</i>＜5＋4",
+    "−3<i>x</i>＜9",
+    "<i>x</i>＞−3　（−3でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "12-s07",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−2）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "2x＋5＞4x＋1"
+  ],
+  "選択肢": [
+   "x＜−2",
+   "x＞2",
+   "x＞−2",
+   "x＜−4",
+   "x＜2"
+  ],
+  "正解": 5,
+  "解説": [
+   "2x＋5＞4x＋1",
+   "2x−4x＞1−5",
+   "−2x＞−4",
+   "x＜2　（−2でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "2<i>x</i>＋5＞4<i>x</i>＋1"
+   ],
+   "選択肢": [
+    "<i>x</i>＜−2",
+    "<i>x</i>＞2",
+    "<i>x</i>＞−2",
+    "<i>x</i>＜−4",
+    "<i>x</i>＜2"
+   ],
+   "解説": [
+    "2<i>x</i>＋5＞4<i>x</i>＋1",
+    "2<i>x</i>−4<i>x</i>＞1−5",
+    "−2<i>x</i>＞−4",
+    "<i>x</i>＜2　（−2でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "12-s08",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−1）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "7x＜8x＋6"
+  ],
+  "選択肢": [
+   "x＞6",
+   "x＞−6",
+   "x＜−6",
+   "x＜6",
+   "x＞−5"
+  ],
+  "正解": 2,
+  "解説": [
+   "7x＜8x＋6",
+   "7x−8x＜6",
+   "−x＜6",
+   "x＞−6　（−1でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "7<i>x</i>＜8<i>x</i>＋6"
+   ],
+   "選択肢": [
+    "<i>x</i>＞6",
+    "<i>x</i>＞−6",
+    "<i>x</i>＜−6",
+    "<i>x</i>＜6",
+    "<i>x</i>＞−5"
+   ],
+   "解説": [
+    "7<i>x</i>＜8<i>x</i>＋6",
+    "7<i>x</i>−8<i>x</i>＜6",
+    "−<i>x</i>＜6",
+    "<i>x</i>＞−6　（−1でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "12-s09",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "正の数でわる",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "4x−3＞2x＋5"
+  ],
+  "選択肢": [
+   "x＞−4",
+   "x＜4",
+   "x＜−4",
+   "x＞4",
+   "x＞8"
+  ],
+  "正解": 4,
+  "解説": [
+   "4x−3＞2x＋5",
+   "4x−2x＞5＋3",
+   "2x＞8",
+   "x＞4　（正の数でわるので向きはそのまま）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "4<i>x</i>−3＞2<i>x</i>＋5"
+   ],
+   "選択肢": [
+    "<i>x</i>＞−4",
+    "<i>x</i>＜4",
+    "<i>x</i>＜−4",
+    "<i>x</i>＞4",
+    "<i>x</i>＞8"
+   ],
+   "解説": [
+    "4<i>x</i>−3＞2<i>x</i>＋5",
+    "4<i>x</i>−2<i>x</i>＞5＋3",
+    "2<i>x</i>＞8",
+    "<i>x</i>＞4　（正の数でわるので向きはそのまま）"
+   ]
+  }
+ },
+ {
+  "id": "12-s10",
+  "種類": "スマホ",
+  "大問": 12,
+  "分野": "1次不等式",
+  "パターン": "負の数でわる（−3）",
+  "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+  "式": [
+   "x−6＞4x"
+  ],
+  "選択肢": [
+   "x＜−2",
+   "x＜2",
+   "x＞−2",
+   "x＞2",
+   "x＜6"
+  ],
+  "正解": 1,
+  "解説": [
+   "x−6＞4x",
+   "x−4x＞6",
+   "−3x＞6",
+   "x＜−2　（−3でわるので向きが逆）"
+  ],
+  "公式メモ": [
+   "両辺を負の数でわると",
+   "不等号の向きが逆になる",
+   "例）−x＜2 → x＞−2"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の不等式を解いた答えとして、正しいものはどれか。",
+   "式": [
+    "<i>x</i>−6＞4<i>x</i>"
+   ],
+   "選択肢": [
+    "<i>x</i>＜−2",
+    "<i>x</i>＜2",
+    "<i>x</i>＞−2",
+    "<i>x</i>＞2",
+    "<i>x</i>＜6"
+   ],
+   "解説": [
+    "<i>x</i>−6＞4<i>x</i>",
+    "<i>x</i>−4<i>x</i>＞6",
+    "−3<i>x</i>＞6",
+    "<i>x</i>＜−2　（−3でわるので向きが逆）"
+   ]
+  }
+ },
+ {
+  "id": "13-s01",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "A∪(B∩C) の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは5の倍数}、B＝{x｜xは3の倍数}、C＝{x｜xは2の倍数}とする。このとき、A∪(B∩C) として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{6,12,18}",
+   "{10,15,20}",
+   "{6,10,12,18,20}",
+   "{5,6,10,12,15,18,20}",
+   "{2,4,6,8,10,12,14,15,16,18,20}"
+  ],
+  "正解": 4,
+  "解説": [
+   "A＝{5,10,15,20}",
+   "B＝{3,6,9,12,15,18}",
+   "C＝{2,4,6,8,10,12,14,16,18,20}",
+   "B∩C＝{6,12,18}",
+   "よって、A∪(B∩C)＝{5,6,10,12,15,18,20}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は5の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は2の倍数}とする。このとき、<i>A</i>∪(<i>B</i>∩<i>C</i>) として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{6,12,18}",
+    "{10,15,20}",
+    "{6,10,12,18,20}",
+    "{5,6,10,12,15,18,20}",
+    "{2,4,6,8,10,12,14,15,16,18,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{5,10,15,20}",
+    "<i>B</i>＝{3,6,9,12,15,18}",
+    "<i>C</i>＝{2,4,6,8,10,12,14,16,18,20}",
+    "<i>B</i>∩<i>C</i>＝{6,12,18}",
+    "よって、<i>A</i>∪(<i>B</i>∩<i>C</i>)＝{5,6,10,12,15,18,20}"
+   ]
+  }
+ },
+ {
+  "id": "13-s02",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "A∪(B∩C) の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは4の倍数}、B＝{x｜xは3の倍数}、C＝{x｜xは5の倍数}とする。このとき、A∪(B∩C) として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{15}",
+   "{12,20}",
+   "{15,20}",
+   "{5,10,12,15,20}",
+   "{4,8,12,15,16,20}"
+  ],
+  "正解": 5,
+  "解説": [
+   "A＝{4,8,12,16,20}",
+   "B＝{3,6,9,12,15,18}",
+   "C＝{5,10,15,20}",
+   "B∩C＝{15}",
+   "よって、A∪(B∩C)＝{4,8,12,15,16,20}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は4の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は5の倍数}とする。このとき、<i>A</i>∪(<i>B</i>∩<i>C</i>) として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{15}",
+    "{12,20}",
+    "{15,20}",
+    "{5,10,12,15,20}",
+    "{4,8,12,15,16,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{4,8,12,16,20}",
+    "<i>B</i>＝{3,6,9,12,15,18}",
+    "<i>C</i>＝{5,10,15,20}",
+    "<i>B</i>∩<i>C</i>＝{15}",
+    "よって、<i>A</i>∪(<i>B</i>∩<i>C</i>)＝{4,8,12,15,16,20}"
+   ]
+  }
+ },
+ {
+  "id": "13-s03",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "(A∩B)∪C の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは3の倍数}、B＝{x｜xは5の倍数}、C＝{x｜xは7の倍数}とする。このとき、(A∩B)∪C として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{15}",
+   "{7,14}",
+   "{7,14,15}",
+   "{5,10,15,20}",
+   "{3,6,9,12,15,18}"
+  ],
+  "正解": 3,
+  "解説": [
+   "A＝{3,6,9,12,15,18}",
+   "B＝{5,10,15,20}",
+   "C＝{7,14}",
+   "A∩B＝{15}",
+   "よって、(A∩B)∪C＝{7,14,15}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は5の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は7の倍数}とする。このとき、(<i>A</i>∩<i>B</i>)∪<i>C</i> として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{15}",
+    "{7,14}",
+    "{7,14,15}",
+    "{5,10,15,20}",
+    "{3,6,9,12,15,18}"
+   ],
+   "解説": [
+    "<i>A</i>＝{3,6,9,12,15,18}",
+    "<i>B</i>＝{5,10,15,20}",
+    "<i>C</i>＝{7,14}",
+    "<i>A</i>∩<i>B</i>＝{15}",
+    "よって、(<i>A</i>∩<i>B</i>)∪<i>C</i>＝{7,14,15}"
+   ]
+  }
+ },
+ {
+  "id": "13-s04",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "(A∩B)∪C の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは2の倍数}、B＝{x｜xは7の倍数}、C＝{x｜xは8の倍数}とする。このとき、(A∩B)∪C として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{14}",
+   "{7,14}",
+   "{8,16}",
+   "{8,14,16}",
+   "{2,4,6,8,10,12,14,16,18,20}"
+  ],
+  "正解": 4,
+  "解説": [
+   "A＝{2,4,6,8,10,12,14,16,18,20}",
+   "B＝{7,14}",
+   "C＝{8,16}",
+   "A∩B＝{14}",
+   "よって、(A∩B)∪C＝{8,14,16}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は2の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は7の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は8の倍数}とする。このとき、(<i>A</i>∩<i>B</i>)∪<i>C</i> として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{14}",
+    "{7,14}",
+    "{8,16}",
+    "{8,14,16}",
+    "{2,4,6,8,10,12,14,16,18,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{2,4,6,8,10,12,14,16,18,20}",
+    "<i>B</i>＝{7,14}",
+    "<i>C</i>＝{8,16}",
+    "<i>A</i>∩<i>B</i>＝{14}",
+    "よって、(<i>A</i>∩<i>B</i>)∪<i>C</i>＝{8,14,16}"
+   ]
+  }
+ },
+ {
+  "id": "13-s05",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "A∩(B∪C) の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは3の倍数}、B＝{x｜xは4の倍数}、C＝{x｜xは5の倍数}とする。このとき、A∩(B∪C) として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{12,15}",
+   "{15,20}",
+   "{5,10,12,15,20}",
+   "{3,6,9,12,15,18,20}",
+   "{4,5,8,10,12,15,16,20}"
+  ],
+  "正解": 1,
+  "解説": [
+   "A＝{3,6,9,12,15,18}",
+   "B＝{4,8,12,16,20}",
+   "C＝{5,10,15,20}",
+   "B∪C＝{4,5,8,10,12,15,16,20}",
+   "よって、A∩(B∪C)＝{12,15}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は4の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は5の倍数}とする。このとき、<i>A</i>∩(<i>B</i>∪<i>C</i>) として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{12,15}",
+    "{15,20}",
+    "{5,10,12,15,20}",
+    "{3,6,9,12,15,18,20}",
+    "{4,5,8,10,12,15,16,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{3,6,9,12,15,18}",
+    "<i>B</i>＝{4,8,12,16,20}",
+    "<i>C</i>＝{5,10,15,20}",
+    "<i>B</i>∪<i>C</i>＝{4,5,8,10,12,15,16,20}",
+    "よって、<i>A</i>∩(<i>B</i>∪<i>C</i>)＝{12,15}"
+   ]
+  }
+ },
+ {
+  "id": "13-s06",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "A∩(B∪C) の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは4の倍数}、B＝{x｜xは3の倍数}、C＝{x｜xは5の倍数}とする。このとき、A∩(B∪C) として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{12,20}",
+   "{15,20}",
+   "{5,10,12,15,20}",
+   "{4,8,12,15,16,20}",
+   "{3,5,6,9,10,12,15,18,20}"
+  ],
+  "正解": 1,
+  "解説": [
+   "A＝{4,8,12,16,20}",
+   "B＝{3,6,9,12,15,18}",
+   "C＝{5,10,15,20}",
+   "B∪C＝{3,5,6,9,10,12,15,18,20}",
+   "よって、A∩(B∪C)＝{12,20}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は4の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は5の倍数}とする。このとき、<i>A</i>∩(<i>B</i>∪<i>C</i>) として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{12,20}",
+    "{15,20}",
+    "{5,10,12,15,20}",
+    "{4,8,12,15,16,20}",
+    "{3,5,6,9,10,12,15,18,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{4,8,12,16,20}",
+    "<i>B</i>＝{3,6,9,12,15,18}",
+    "<i>C</i>＝{5,10,15,20}",
+    "<i>B</i>∪<i>C</i>＝{3,5,6,9,10,12,15,18,20}",
+    "よって、<i>A</i>∩(<i>B</i>∪<i>C</i>)＝{12,20}"
+   ]
+  }
+ },
+ {
+  "id": "13-s07",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "(A∪B)∩C の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは3の倍数}、B＝{x｜xは5の倍数}、C＝{x｜xは2の倍数}とする。このとき、(A∪B)∩C として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{6,12,15,18}",
+   "{6,10,12,18,20}",
+   "{3,6,9,10,12,15,18,20}",
+   "{3,5,6,9,10,12,15,18,20}",
+   "{2,4,6,8,10,12,14,15,16,18,20}"
+  ],
+  "正解": 2,
+  "解説": [
+   "A＝{3,6,9,12,15,18}",
+   "B＝{5,10,15,20}",
+   "C＝{2,4,6,8,10,12,14,16,18,20}",
+   "A∪B＝{3,5,6,9,10,12,15,18,20}",
+   "よって、(A∪B)∩C＝{6,10,12,18,20}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は5の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は2の倍数}とする。このとき、(<i>A</i>∪<i>B</i>)∩<i>C</i> として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{6,12,15,18}",
+    "{6,10,12,18,20}",
+    "{3,6,9,10,12,15,18,20}",
+    "{3,5,6,9,10,12,15,18,20}",
+    "{2,4,6,8,10,12,14,15,16,18,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{3,6,9,12,15,18}",
+    "<i>B</i>＝{5,10,15,20}",
+    "<i>C</i>＝{2,4,6,8,10,12,14,16,18,20}",
+    "<i>A</i>∪<i>B</i>＝{3,5,6,9,10,12,15,18,20}",
+    "よって、(<i>A</i>∪<i>B</i>)∩<i>C</i>＝{6,10,12,18,20}"
+   ]
+  }
+ },
+ {
+  "id": "13-s08",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "(A∪B)∩C の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは4の倍数}、B＝{x｜xは5の倍数}、C＝{x｜xは3の倍数}とする。このとき、(A∪B)∩C として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{12,15}",
+   "{12,20}",
+   "{4,8,12,15,16,20}",
+   "{3,6,9,12,15,18,20}",
+   "{4,5,8,10,12,15,16,20}"
+  ],
+  "正解": 1,
+  "解説": [
+   "A＝{4,8,12,16,20}",
+   "B＝{5,10,15,20}",
+   "C＝{3,6,9,12,15,18}",
+   "A∪B＝{4,5,8,10,12,15,16,20}",
+   "よって、(A∪B)∩C＝{12,15}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は4の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は5の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は3の倍数}とする。このとき、(<i>A</i>∪<i>B</i>)∩<i>C</i> として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{12,15}",
+    "{12,20}",
+    "{4,8,12,15,16,20}",
+    "{3,6,9,12,15,18,20}",
+    "{4,5,8,10,12,15,16,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{4,8,12,16,20}",
+    "<i>B</i>＝{5,10,15,20}",
+    "<i>C</i>＝{3,6,9,12,15,18}",
+    "<i>A</i>∪<i>B</i>＝{4,5,8,10,12,15,16,20}",
+    "よって、(<i>A</i>∪<i>B</i>)∩<i>C</i>＝{12,15}"
+   ]
+  }
+ },
+ {
+  "id": "13-s09",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "A∪(B∩C) の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは6の倍数}、B＝{x｜xは2の倍数}、C＝{x｜xは5の倍数}とする。このとき、A∪(B∩C) として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{10,20}",
+   "{6,12,18}",
+   "{5,10,15,20}",
+   "{6,10,12,18,20}",
+   "{5,6,10,12,15,18,20}"
+  ],
+  "正解": 4,
+  "解説": [
+   "A＝{6,12,18}",
+   "B＝{2,4,6,8,10,12,14,16,18,20}",
+   "C＝{5,10,15,20}",
+   "B∩C＝{10,20}",
+   "よって、A∪(B∩C)＝{6,10,12,18,20}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は6の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は2の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は5の倍数}とする。このとき、<i>A</i>∪(<i>B</i>∩<i>C</i>) として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{10,20}",
+    "{6,12,18}",
+    "{5,10,15,20}",
+    "{6,10,12,18,20}",
+    "{5,6,10,12,15,18,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{6,12,18}",
+    "<i>B</i>＝{2,4,6,8,10,12,14,16,18,20}",
+    "<i>C</i>＝{5,10,15,20}",
+    "<i>B</i>∩<i>C</i>＝{10,20}",
+    "よって、<i>A</i>∪(<i>B</i>∩<i>C</i>)＝{6,10,12,18,20}"
+   ]
+  }
+ },
+ {
+  "id": "13-s10",
+  "種類": "スマホ",
+  "大問": 13,
+  "分野": "集合",
+  "パターン": "(A∩B)∪C の形",
+  "問題文": "全体集合Uを20以下の自然数とし、A＝{x｜xは2の倍数}、B＝{x｜xは3の倍数}、C＝{x｜xは9の倍数}とする。このとき、(A∩B)∪C として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "{9,18}",
+   "{6,12,18}",
+   "{6,9,12,18}",
+   "{2,4,6,8,10,12,14,16,18,20}",
+   "{2,4,6,8,9,10,12,14,16,18,20}"
+  ],
+  "正解": 3,
+  "解説": [
+   "A＝{2,4,6,8,10,12,14,16,18,20}",
+   "B＝{3,6,9,12,15,18}",
+   "C＝{9,18}",
+   "A∩B＝{6,12,18}",
+   "よって、(A∩B)∪C＝{6,9,12,18}"
+  ],
+  "公式メモ": [
+   "∩（かつ）：両方に入っているもの",
+   "∪（または）：どちらかに入っているもの",
+   "（　）の中を先に計算する"
+  ],
+  "図": "ベン図（A∩B と A∪B）",
+  "html": {
+   "問題文": "全体集合Uを20以下の自然数とし、<i>A</i>＝{<i>x</i>｜<i>x</i>は2の倍数}、<i>B</i>＝{<i>x</i>｜<i>x</i>は3の倍数}、<i>C</i>＝{<i>x</i>｜<i>x</i>は9の倍数}とする。このとき、(<i>A</i>∩<i>B</i>)∪<i>C</i> として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "{9,18}",
+    "{6,12,18}",
+    "{6,9,12,18}",
+    "{2,4,6,8,10,12,14,16,18,20}",
+    "{2,4,6,8,9,10,12,14,16,18,20}"
+   ],
+   "解説": [
+    "<i>A</i>＝{2,4,6,8,10,12,14,16,18,20}",
+    "<i>B</i>＝{3,6,9,12,15,18}",
+    "<i>C</i>＝{9,18}",
+    "<i>A</i>∩<i>B</i>＝{6,12,18}",
+    "よって、(<i>A</i>∩<i>B</i>)∪<i>C</i>＝{6,9,12,18}"
+   ]
+  }
+ },
+ {
+  "id": "14-s01",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式4で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²−3x−4＝0"
+  ],
+  "選択肢": [
+   "1,−4",
+   "−1,−4",
+   "1,4",
+   "−3,−4",
+   "−1,4"
+  ],
+  "正解": 5,
+  "解説": [
+   "x²−3x−4＝0",
+   "(x＋1)(x−4)＝0　（公式4）",
+   "x＝−1,4"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−3<i>x</i>−4＝0"
+   ],
+   "選択肢": [
+    "1,−4",
+    "−1,−4",
+    "1,4",
+    "−3,−4",
+    "−1,4"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−3<i>x</i>−4＝0",
+    "(<i>x</i>＋1)(<i>x</i>−4)＝0　（公式4）",
+    "<i>x</i>＝−1,4"
+   ]
+  }
+ },
+ {
+  "id": "14-s02",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式4で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²＋7x＋12＝0"
+  ],
+  "選択肢": [
+   "3,4",
+   "−3,−4",
+   "−3,4",
+   "3,−4",
+   "1,12"
+  ],
+  "正解": 2,
+  "解説": [
+   "x²＋7x＋12＝0",
+   "(x＋3)(x＋4)＝0　（公式4）",
+   "x＝−3,−4"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋7<i>x</i>＋12＝0"
+   ],
+   "選択肢": [
+    "3,4",
+    "−3,−4",
+    "−3,4",
+    "3,−4",
+    "1,12"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>＋7<i>x</i>＋12＝0",
+    "(<i>x</i>＋3)(<i>x</i>＋4)＝0　（公式4）",
+    "<i>x</i>＝−3,−4"
+   ]
+  }
+ },
+ {
+  "id": "14-s03",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式4で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²−7x＋10＝0"
+  ],
+  "選択肢": [
+   "−2,−5",
+   "2,−5",
+   "−2,5",
+   "2,5",
+   "1,10"
+  ],
+  "正解": 4,
+  "解説": [
+   "x²−7x＋10＝0",
+   "(x−2)(x−5)＝0　（公式4）",
+   "x＝2,5"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−7<i>x</i>＋10＝0"
+   ],
+   "選択肢": [
+    "−2,−5",
+    "2,−5",
+    "−2,5",
+    "2,5",
+    "1,10"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−7<i>x</i>＋10＝0",
+    "(<i>x</i>−2)(<i>x</i>−5)＝0　（公式4）",
+    "<i>x</i>＝2,5"
+   ]
+  }
+ },
+ {
+  "id": "14-s04",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式4で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²＋2x−8＝0"
+  ],
+  "選択肢": [
+   "−4,2",
+   "4,−2",
+   "−4,−2",
+   "4,2",
+   "1,−8"
+  ],
+  "正解": 1,
+  "解説": [
+   "x²＋2x−8＝0",
+   "(x＋4)(x−2)＝0　（公式4）",
+   "x＝−4,2"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋2<i>x</i>−8＝0"
+   ],
+   "選択肢": [
+    "−4,2",
+    "4,−2",
+    "−4,−2",
+    "4,2",
+    "1,−8"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>＋2<i>x</i>−8＝0",
+    "(<i>x</i>＋4)(<i>x</i>−2)＝0　（公式4）",
+    "<i>x</i>＝−4,2"
+   ]
+  }
+ },
+ {
+  "id": "14-s05",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式3で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²−36＝0"
+  ],
+  "選択肢": [
+   "6",
+   "−6",
+   "6,−6",
+   "12,−12",
+   "36,−36"
+  ],
+  "正解": 3,
+  "解説": [
+   "x²−36＝0",
+   "(x＋6)(x−6)＝0　（公式3）",
+   "x＝−6,6"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−36＝0"
+   ],
+   "選択肢": [
+    "6",
+    "−6",
+    "6,−6",
+    "12,−12",
+    "36,−36"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−36＝0",
+    "(<i>x</i>＋6)(<i>x</i>−6)＝0　（公式3）",
+    "<i>x</i>＝−6,6"
+   ]
+  }
+ },
+ {
+  "id": "14-s06",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式3で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²−4＝0"
+  ],
+  "選択肢": [
+   "2",
+   "−2",
+   "4,−4",
+   "3,−3",
+   "2,−2"
+  ],
+  "正解": 5,
+  "解説": [
+   "x²−4＝0",
+   "(x＋2)(x−2)＝0　（公式3）",
+   "x＝−2,2"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−4＝0"
+   ],
+   "選択肢": [
+    "2",
+    "−2",
+    "4,−4",
+    "3,−3",
+    "2,−2"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−4＝0",
+    "(<i>x</i>＋2)(<i>x</i>−2)＝0　（公式3）",
+    "<i>x</i>＝−2,2"
+   ]
+  }
+ },
+ {
+  "id": "14-s07",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式2で因数分解（解が1つ）",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²−10x＋25＝0"
+  ],
+  "選択肢": [
+   "−5",
+   "5",
+   "5,−5",
+   "25",
+   "−25"
+  ],
+  "正解": 2,
+  "解説": [
+   "x²−10x＋25＝0",
+   "(x−5)²＝0　（公式2）",
+   "x＝5"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−10<i>x</i>＋25＝0"
+   ],
+   "選択肢": [
+    "−5",
+    "5",
+    "5,−5",
+    "25",
+    "−25"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−10<i>x</i>＋25＝0",
+    "(<i>x</i>−5)<sup>2</sup>＝0　（公式2）",
+    "<i>x</i>＝5"
+   ]
+  }
+ },
+ {
+  "id": "14-s08",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式1で因数分解（解が1つ）",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²＋4x＋4＝0"
+  ],
+  "選択肢": [
+   "2",
+   "2,−2",
+   "4",
+   "−2",
+   "−4"
+  ],
+  "正解": 4,
+  "解説": [
+   "x²＋4x＋4＝0",
+   "(x＋2)²＝0　（公式1）",
+   "x＝−2"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋4<i>x</i>＋4＝0"
+   ],
+   "選択肢": [
+    "2",
+    "2,−2",
+    "4",
+    "−2",
+    "−4"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>＋4<i>x</i>＋4＝0",
+    "(<i>x</i>＋2)<sup>2</sup>＝0　（公式1）",
+    "<i>x</i>＝−2"
+   ]
+  }
+ },
+ {
+  "id": "14-s09",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式4で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²−x−6＝0"
+  ],
+  "選択肢": [
+   "−2,3",
+   "2,−3",
+   "−2,−3",
+   "2,3",
+   "1,−6"
+  ],
+  "正解": 1,
+  "解説": [
+   "x²−x−6＝0",
+   "(x＋2)(x−3)＝0　（公式4）",
+   "x＝−2,3"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>−<i>x</i>−6＝0"
+   ],
+   "選択肢": [
+    "−2,3",
+    "2,−3",
+    "−2,−3",
+    "2,3",
+    "1,−6"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>−<i>x</i>−6＝0",
+    "(<i>x</i>＋2)(<i>x</i>−3)＝0　（公式4）",
+    "<i>x</i>＝−2,3"
+   ]
+  }
+ },
+ {
+  "id": "14-s10",
+  "種類": "スマホ",
+  "大問": 14,
+  "分野": "2次方程式",
+  "パターン": "公式4で因数分解",
+  "問題文": "次の２次方程式の解として、正しいものはどれか。",
+  "式": [
+   "x²＋5x＋4＝0"
+  ],
+  "選択肢": [
+   "1,4",
+   "−1,4",
+   "−1,−4",
+   "1,−4",
+   "5,4"
+  ],
+  "正解": 3,
+  "解説": [
+   "x²＋5x＋4＝0",
+   "(x＋1)(x＋4)＝0　（公式4）",
+   "x＝−1,−4"
+  ],
+  "公式メモ": [
+   "(x−a)(x−b)＝0 のとき",
+   "　　　x＝a,b",
+   "(x−a)²＝0 のとき",
+   "　　　x＝a"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の２次方程式の解として、正しいものはどれか。",
+   "式": [
+    "<i>x</i><sup>2</sup>＋5<i>x</i>＋4＝0"
+   ],
+   "選択肢": [
+    "1,4",
+    "−1,4",
+    "−1,−4",
+    "1,−4",
+    "5,4"
+   ],
+   "解説": [
+    "<i>x</i><sup>2</sup>＋5<i>x</i>＋4＝0",
+    "(<i>x</i>＋1)(<i>x</i>＋4)＝0　（公式4）",
+    "<i>x</i>＝−1,−4"
+   ]
+  }
+ },
+ {
+  "id": "15-s01",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "売値を求める",
+  "問題文": "原価800円の商品に原価の3割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの売値として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "936 円",
+   "976 円",
+   "1016 円",
+   "1056 円",
+   "1096 円"
+  ],
+  "正解": 1,
+  "解説": [
+   "利益は、　800×0.3＝240 円",
+   "つまり定価は、　800＋240＝1040 円",
+   "この商品を1割引で売ると値段は、　1040×0.9＝936 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価800円の商品に原価の3割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの売値として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "936 円",
+    "976 円",
+    "1016 円",
+    "1056 円",
+    "1096 円"
+   ],
+   "解説": [
+    "利益は、　800×0.3＝240 円",
+    "つまり定価は、　800＋240＝1040 円",
+    "この商品を1割引で売ると値段は、　1040×0.9＝936 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s02",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "利益を求める",
+  "問題文": "原価1600円の商品に原価の5割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの利益として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "280 円",
+   "300 円",
+   "320 円",
+   "340 円",
+   "360 円"
+  ],
+  "正解": 3,
+  "解説": [
+   "利益は、　1600×0.5＝800 円",
+   "つまり定価は、　1600＋800＝2400 円",
+   "この商品を2割引で売ると値段は、　2400×0.8＝1920 円",
+   "もともと原価は1600円に対して、売値は1920円なので、",
+   "利益は、　1920−1600＝320 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価1600円の商品に原価の5割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの利益として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "280 円",
+    "300 円",
+    "320 円",
+    "340 円",
+    "360 円"
+   ],
+   "解説": [
+    "利益は、　1600×0.5＝800 円",
+    "つまり定価は、　1600＋800＝2400 円",
+    "この商品を2割引で売ると値段は、　2400×0.8＝1920 円",
+    "もともと原価は1600円に対して、売値は1920円なので、",
+    "利益は、　1920−1600＝320 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s03",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "売値を求める",
+  "問題文": "原価2400円の商品に原価の4割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの売値として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2208 円",
+   "2328 円",
+   "2448 円",
+   "2568 円",
+   "2688 円"
+  ],
+  "正解": 5,
+  "解説": [
+   "利益は、　2400×0.4＝960 円",
+   "つまり定価は、　2400＋960＝3360 円",
+   "この商品を2割引で売ると値段は、　3360×0.8＝2688 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価2400円の商品に原価の4割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの売値として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "2208 円",
+    "2328 円",
+    "2448 円",
+    "2568 円",
+    "2688 円"
+   ],
+   "解説": [
+    "利益は、　2400×0.4＝960 円",
+    "つまり定価は、　2400＋960＝3360 円",
+    "この商品を2割引で売ると値段は、　3360×0.8＝2688 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s04",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "利益を求める",
+  "問題文": "原価3500円の商品に原価の2割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの利益として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "260 円",
+   "280 円",
+   "300 円",
+   "320 円",
+   "340 円"
+  ],
+  "正解": 2,
+  "解説": [
+   "利益は、　3500×0.2＝700 円",
+   "つまり定価は、　3500＋700＝4200 円",
+   "この商品を1割引で売ると値段は、　4200×0.9＝3780 円",
+   "もともと原価は3500円に対して、売値は3780円なので、",
+   "利益は、　3780−3500＝280 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価3500円の商品に原価の2割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの利益として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "260 円",
+    "280 円",
+    "300 円",
+    "320 円",
+    "340 円"
+   ],
+   "解説": [
+    "利益は、　3500×0.2＝700 円",
+    "つまり定価は、　3500＋700＝4200 円",
+    "この商品を1割引で売ると値段は、　4200×0.9＝3780 円",
+    "もともと原価は3500円に対して、売値は3780円なので、",
+    "利益は、　3780−3500＝280 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s05",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "売値を求める",
+  "問題文": "原価700円の商品に原価の4割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの売値として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "762 円",
+   "802 円",
+   "842 円",
+   "882 円",
+   "922 円"
+  ],
+  "正解": 4,
+  "解説": [
+   "利益は、　700×0.4＝280 円",
+   "つまり定価は、　700＋280＝980 円",
+   "この商品を1割引で売ると値段は、　980×0.9＝882 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価700円の商品に原価の4割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの売値として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "762 円",
+    "802 円",
+    "842 円",
+    "882 円",
+    "922 円"
+   ],
+   "解説": [
+    "利益は、　700×0.4＝280 円",
+    "つまり定価は、　700＋280＝980 円",
+    "この商品を1割引で売ると値段は、　980×0.9＝882 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s06",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "利益を求める",
+  "問題文": "原価1800円の商品に原価の5割の利益を見込んで定価を付けた。この商品を定価の3割引で売ったときの利益として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "90 円",
+   "100 円",
+   "110 円",
+   "120 円",
+   "130 円"
+  ],
+  "正解": 1,
+  "解説": [
+   "利益は、　1800×0.5＝900 円",
+   "つまり定価は、　1800＋900＝2700 円",
+   "この商品を3割引で売ると値段は、　2700×0.7＝1890 円",
+   "もともと原価は1800円に対して、売値は1890円なので、",
+   "利益は、　1890−1800＝90 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価1800円の商品に原価の5割の利益を見込んで定価を付けた。この商品を定価の3割引で売ったときの利益として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "90 円",
+    "100 円",
+    "110 円",
+    "120 円",
+    "130 円"
+   ],
+   "解説": [
+    "利益は、　1800×0.5＝900 円",
+    "つまり定価は、　1800＋900＝2700 円",
+    "この商品を3割引で売ると値段は、　2700×0.7＝1890 円",
+    "もともと原価は1800円に対して、売値は1890円なので、",
+    "利益は、　1890−1800＝90 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s07",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "売値を求める",
+  "問題文": "原価4500円の商品に原価の3割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの売値として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "4280 円",
+   "4480 円",
+   "4680 円",
+   "4880 円",
+   "5080 円"
+  ],
+  "正解": 3,
+  "解説": [
+   "利益は、　4500×0.3＝1350 円",
+   "つまり定価は、　4500＋1350＝5850 円",
+   "この商品を2割引で売ると値段は、　5850×0.8＝4680 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価4500円の商品に原価の3割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの売値として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "4280 円",
+    "4480 円",
+    "4680 円",
+    "4880 円",
+    "5080 円"
+   ],
+   "解説": [
+    "利益は、　4500×0.3＝1350 円",
+    "つまり定価は、　4500＋1350＝5850 円",
+    "この商品を2割引で売ると値段は、　5850×0.8＝4680 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s08",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "利益を求める",
+  "問題文": "原価900円の商品に原価の6割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの利益として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "172 円",
+   "192 円",
+   "212 円",
+   "232 円",
+   "252 円"
+  ],
+  "正解": 5,
+  "解説": [
+   "利益は、　900×0.6＝540 円",
+   "つまり定価は、　900＋540＝1440 円",
+   "この商品を2割引で売ると値段は、　1440×0.8＝1152 円",
+   "もともと原価は900円に対して、売値は1152円なので、",
+   "利益は、　1152−900＝252 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価900円の商品に原価の6割の利益を見込んで定価を付けた。この商品を定価の2割引で売ったときの利益として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "172 円",
+    "192 円",
+    "212 円",
+    "232 円",
+    "252 円"
+   ],
+   "解説": [
+    "利益は、　900×0.6＝540 円",
+    "つまり定価は、　900＋540＝1440 円",
+    "この商品を2割引で売ると値段は、　1440×0.8＝1152 円",
+    "もともと原価は900円に対して、売値は1152円なので、",
+    "利益は、　1152−900＝252 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s09",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "売値を求める",
+  "問題文": "原価2200円の商品に原価の4割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの売値として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2652 円",
+   "2772 円",
+   "2892 円",
+   "3012 円",
+   "3132 円"
+  ],
+  "正解": 2,
+  "解説": [
+   "利益は、　2200×0.4＝880 円",
+   "つまり定価は、　2200＋880＝3080 円",
+   "この商品を1割引で売ると値段は、　3080×0.9＝2772 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価2200円の商品に原価の4割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの売値として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "2652 円",
+    "2772 円",
+    "2892 円",
+    "3012 円",
+    "3132 円"
+   ],
+   "解説": [
+    "利益は、　2200×0.4＝880 円",
+    "つまり定価は、　2200＋880＝3080 円",
+    "この商品を1割引で売ると値段は、　3080×0.9＝2772 円"
+   ]
+  }
+ },
+ {
+  "id": "15-s10",
+  "種類": "スマホ",
+  "大問": 15,
+  "分野": "損益算（定価・割引）",
+  "パターン": "利益を求める",
+  "問題文": "原価1400円の商品に原価の3割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの利益として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "208 円",
+   "218 円",
+   "228 円",
+   "238 円",
+   "248 円"
+  ],
+  "正解": 4,
+  "解説": [
+   "利益は、　1400×0.3＝420 円",
+   "つまり定価は、　1400＋420＝1820 円",
+   "この商品を1割引で売ると値段は、　1820×0.9＝1638 円",
+   "もともと原価は1400円に対して、売値は1638円なので、",
+   "利益は、　1638−1400＝238 円"
+  ],
+  "公式メモ": [
+   "a割の利益 → 原価×0.a",
+   "b割引で売る → 定価×(1−0.b)",
+   "利益＝売値−原価"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "原価1400円の商品に原価の3割の利益を見込んで定価を付けた。この商品を定価の1割引で売ったときの利益として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "208 円",
+    "218 円",
+    "228 円",
+    "238 円",
+    "248 円"
+   ],
+   "解説": [
+    "利益は、　1400×0.3＝420 円",
+    "つまり定価は、　1400＋420＝1820 円",
+    "この商品を1割引で売ると値段は、　1820×0.9＝1638 円",
+    "もともと原価は1400円に対して、売値は1638円なので、",
+    "利益は、　1638−1400＝238 円"
+   ]
+  }
+ },
+ {
+  "id": "16-s01",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選ぶ（C）",
+  "問題文": "6人の中から2人を同時に選ぶ場合の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "6 通り",
+   "12 通り",
+   "15 通り",
+   "20 通り",
+   "30 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選ぶ」なので「C」を使う。",
+   "₆C₂＝(6×5)/(2×1)＝15（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "6人の中から2人を同時に選ぶ場合の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "6 通り",
+    "12 通り",
+    "15 通り",
+    "20 通り",
+    "30 通り"
+   ],
+   "解説": [
+    "「選ぶ」なので「C」を使う。",
+    "<span class=\"cmb\"><sub>6</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">6×5</span><span class=\"de\">2×1</span></span>＝15（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s02",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選ぶ（C）",
+  "問題文": "8冊の本から3冊の本を同時に選ぶ場合の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "24 通り",
+   "28 通り",
+   "56 通り",
+   "70 通り",
+   "336 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選ぶ」なので「C」を使う。",
+   "₈C₃＝(8×7×6)/(3×2×1)＝56（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "8冊の本から3冊の本を同時に選ぶ場合の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "24 通り",
+    "28 通り",
+    "56 通り",
+    "70 通り",
+    "336 通り"
+   ],
+   "解説": [
+    "「選ぶ」なので「C」を使う。",
+    "<span class=\"cmb\"><sub>8</sub><i>C</i><sub>3</sub></span>＝<span class=\"fr\"><span class=\"nu\">8×7×6</span><span class=\"de\">3×2×1</span></span>＝56（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s03",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選んで並べる（P）",
+  "問題文": "4人の中から3人を選んで1列に並べる並べ方の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "4 通り",
+   "12 通り",
+   "24 通り",
+   "48 通り",
+   "64 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選んで並べる」なので「P」を使う。",
+   "₄P₃＝4×3×2＝24（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "4人の中から3人を選んで1列に並べる並べ方の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "4 通り",
+    "12 通り",
+    "24 通り",
+    "48 通り",
+    "64 通り"
+   ],
+   "解説": [
+    "「選んで並べる」なので「P」を使う。",
+    "<span class=\"cmb\"><sub>4</sub><i>P</i><sub>3</sub></span>＝4×3×2＝24（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s04",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選ぶ（C）",
+  "問題文": "10個のボールから2個を同時に選ぶ場合の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "10 通り",
+   "20 通り",
+   "45 通り",
+   "90 通り",
+   "120 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選ぶ」なので「C」を使う。",
+   "₁₀C₂＝(10×9)/(2×1)＝45（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "10個のボールから2個を同時に選ぶ場合の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "10 通り",
+    "20 通り",
+    "45 通り",
+    "90 通り",
+    "120 通り"
+   ],
+   "解説": [
+    "「選ぶ」なので「C」を使う。",
+    "<span class=\"cmb\"><sub>10</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">10×9</span><span class=\"de\">2×1</span></span>＝45（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s05",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選ぶ（C）",
+  "問題文": "5種類の花から3種類を同時に選ぶ場合の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "5 通り",
+   "8 通り",
+   "10 通り",
+   "15 通り",
+   "60 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選ぶ」なので「C」を使う。",
+   "₅C₃＝(5×4×3)/(3×2×1)＝10（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "5種類の花から3種類を同時に選ぶ場合の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "5 通り",
+    "8 通り",
+    "10 通り",
+    "15 通り",
+    "60 通り"
+   ],
+   "解説": [
+    "「選ぶ」なので「C」を使う。",
+    "<span class=\"cmb\"><sub>5</sub><i>C</i><sub>3</sub></span>＝<span class=\"fr\"><span class=\"nu\">5×4×3</span><span class=\"de\">3×2×1</span></span>＝10（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s06",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選んで並べる（P）",
+  "問題文": "7人の中から委員長と副委員長を1人ずつ選ぶ選び方の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "7 通り",
+   "14 通り",
+   "21 通り",
+   "42 通り",
+   "49 通り"
+  ],
+  "正解": 4,
+  "解説": [
+   "「選んで並べる」なので「P」を使う。",
+   "₇P₂＝7×6＝42（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "7人の中から委員長と副委員長を1人ずつ選ぶ選び方の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "7 通り",
+    "14 通り",
+    "21 通り",
+    "42 通り",
+    "49 通り"
+   ],
+   "解説": [
+    "「選んで並べる」なので「P」を使う。",
+    "<span class=\"cmb\"><sub>7</sub><i>P</i><sub>2</sub></span>＝7×6＝42（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s07",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選ぶ（C）",
+  "問題文": "11人の中から2人を同時に選ぶ場合の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "11 通り",
+   "22 通り",
+   "55 通り",
+   "110 通り",
+   "165 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選ぶ」なので「C」を使う。",
+   "₁₁C₂＝(11×10)/(2×1)＝55（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "11人の中から2人を同時に選ぶ場合の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "11 通り",
+    "22 通り",
+    "55 通り",
+    "110 通り",
+    "165 通り"
+   ],
+   "解説": [
+    "「選ぶ」なので「C」を使う。",
+    "<span class=\"cmb\"><sub>11</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">11×10</span><span class=\"de\">2×1</span></span>＝55（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s08",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選んで並べる（P）",
+  "問題文": "異なる6枚のカードから3枚を選んで1列に並べる並べ方の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "18 通り",
+   "20 通り",
+   "30 通り",
+   "120 通り",
+   "216 通り"
+  ],
+  "正解": 4,
+  "解説": [
+   "「選んで並べる」なので「P」を使う。",
+   "₆P₃＝6×5×4＝120（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "異なる6枚のカードから3枚を選んで1列に並べる並べ方の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "18 通り",
+    "20 通り",
+    "30 通り",
+    "120 通り",
+    "216 通り"
+   ],
+   "解説": [
+    "「選んで並べる」なので「P」を使う。",
+    "<span class=\"cmb\"><sub>6</sub><i>P</i><sub>3</sub></span>＝6×5×4＝120（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s09",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選ぶ（C）",
+  "問題文": "7個のみかんから2個を同時に選ぶ場合の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "7 通り",
+   "14 通り",
+   "21 通り",
+   "35 通り",
+   "42 通り"
+  ],
+  "正解": 3,
+  "解説": [
+   "「選ぶ」なので「C」を使う。",
+   "₇C₂＝(7×6)/(2×1)＝21（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "7個のみかんから2個を同時に選ぶ場合の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "7 通り",
+    "14 通り",
+    "21 通り",
+    "35 通り",
+    "42 通り"
+   ],
+   "解説": [
+    "「選ぶ」なので「C」を使う。",
+    "<span class=\"cmb\"><sub>7</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">7×6</span><span class=\"de\">2×1</span></span>＝21（通り）"
+   ]
+  }
+ },
+ {
+  "id": "16-s10",
+  "種類": "スマホ",
+  "大問": 16,
+  "分野": "場合の数（C・P）",
+  "パターン": "選んで並べる（P）",
+  "問題文": "8人の中から2人を選んで1列に並べる並べ方の数として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "8 通り",
+   "16 通り",
+   "28 通り",
+   "56 通り",
+   "64 通り"
+  ],
+  "正解": 4,
+  "解説": [
+   "「選んで並べる」なので「P」を使う。",
+   "₈P₂＝8×7＝56（通り）"
+  ],
+  "公式メモ": [
+   "「選ぶ」だけ → C",
+   "「選んで並べる」→ P",
+   "ₙCᵣ＝(n×(n−1)×…（r個）)/(r×…×2×1)",
+   "ₙPᵣ＝n×(n−1)×…（r個）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "8人の中から2人を選んで1列に並べる並べ方の数として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "8 通り",
+    "16 通り",
+    "28 通り",
+    "56 通り",
+    "64 通り"
+   ],
+   "解説": [
+    "「選んで並べる」なので「P」を使う。",
+    "<span class=\"cmb\"><sub>8</sub><i>P</i><sub>2</sub></span>＝8×7＝56（通り）"
+   ]
+  }
+ },
+ {
+  "id": "17-s01",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "同じ色",
+  "問題文": "白い玉が2個、赤い玉が4個、合計6個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が同じになる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/15",
+   "7/30",
+   "2/5",
+   "7/15",
+   "8/15"
+  ],
+  "正解": 4,
+  "解説": [
+   "6個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₆C₂＝(6×5)/(2×1)＝15（通り）",
+   "この中で、2個の玉の色が同じになる場合の数は",
+   "白と白、赤と赤の場合があり、",
+   "　[1]白と白の場合の数は、₂C₂＝(2×1)/(2×1)＝1（通り）",
+   "　[2]赤と赤の場合の数は、₄C₂＝(4×3)/(2×1)＝6（通り）",
+   "[1]と[2]合わせて、7通り",
+   "よって、7/15"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が2個、赤い玉が4個、合計6個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が同じになる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">30</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">8</span><span class=\"de\">15</span></span>"
+   ],
+   "解説": [
+    "6個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>6</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">6×5</span><span class=\"de\">2×1</span></span>＝15（通り）",
+    "この中で、2個の玉の色が同じになる場合の数は",
+    "白と白、赤と赤の場合があり、",
+    "　[1]白と白の場合の数は、<span class=\"cmb\"><sub>2</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">2×1</span><span class=\"de\">2×1</span></span>＝1（通り）",
+    "　[2]赤と赤の場合の数は、<span class=\"cmb\"><sub>4</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">4×3</span><span class=\"de\">2×1</span></span>＝6（通り）",
+    "[1]と[2]合わせて、7通り",
+    "よって、<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">15</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s02",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "異なる色",
+  "問題文": "白い玉が5個、赤い玉が2個、合計7個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/21",
+   "5/21",
+   "10/21",
+   "11/21",
+   "5/7"
+  ],
+  "正解": 3,
+  "解説": [
+   "7個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₇C₂＝(7×6)/(2×1)＝21（通り）",
+   "この中で、2個の玉の色が異なる場合の数は",
+   "白1個の選び方が5通り、赤1個の選び方が2通りなので、",
+   "　5×2＝10（通り）",
+   "よって、10/21"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が5個、赤い玉が2個、合計7個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">10</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">11</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">7</span></span>"
+   ],
+   "解説": [
+    "7個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>7</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">7×6</span><span class=\"de\">2×1</span></span>＝21（通り）",
+    "この中で、2個の玉の色が異なる場合の数は",
+    "白1個の選び方が5通り、赤1個の選び方が2通りなので、",
+    "　5×2＝10（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">10</span><span class=\"de\">21</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s03",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "異なる色",
+  "問題文": "白い玉が3個、赤い玉が6個、合計9個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/12",
+   "1/4",
+   "1/3",
+   "5/12",
+   "1/2"
+  ],
+  "正解": 5,
+  "解説": [
+   "9個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₉C₂＝(9×8)/(2×1)＝36（通り）",
+   "この中で、2個の玉の色が異なる場合の数は",
+   "白1個の選び方が3通り、赤1個の選び方が6通りなので、",
+   "　3×6＝18（通り）",
+   "よって、18/36＝1/2"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が3個、赤い玉が6個、合計9個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">12</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">12</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>"
+   ],
+   "解説": [
+    "9個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>9</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">9×8</span><span class=\"de\">2×1</span></span>＝36（通り）",
+    "この中で、2個の玉の色が異なる場合の数は",
+    "白1個の選び方が3通り、赤1個の選び方が6通りなので、",
+    "　3×6＝18（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">18</span><span class=\"de\">36</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s04",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "同じ色",
+  "問題文": "白い玉が4個、赤い玉が4個、合計8個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が同じになる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "3/14",
+   "3/7",
+   "13/28",
+   "1/2",
+   "4/7"
+  ],
+  "正解": 2,
+  "解説": [
+   "8個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₈C₂＝(8×7)/(2×1)＝28（通り）",
+   "この中で、2個の玉の色が同じになる場合の数は",
+   "白と白、赤と赤の場合があり、",
+   "　[1]白と白の場合の数は、₄C₂＝(4×3)/(2×1)＝6（通り）",
+   "　[2]赤と赤の場合の数は、₄C₂＝(4×3)/(2×1)＝6（通り）",
+   "[1]と[2]合わせて、12通り",
+   "よって、12/28＝3/7"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が4個、赤い玉が4個、合計8個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が同じになる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">14</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">7</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">13</span><span class=\"de\">28</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">7</span></span>"
+   ],
+   "解説": [
+    "8個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>8</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">8×7</span><span class=\"de\">2×1</span></span>＝28（通り）",
+    "この中で、2個の玉の色が同じになる場合の数は",
+    "白と白、赤と赤の場合があり、",
+    "　[1]白と白の場合の数は、<span class=\"cmb\"><sub>4</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">4×3</span><span class=\"de\">2×1</span></span>＝6（通り）",
+    "　[2]赤と赤の場合の数は、<span class=\"cmb\"><sub>4</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">4×3</span><span class=\"de\">2×1</span></span>＝6（通り）",
+    "[1]と[2]合わせて、12通り",
+    "よって、<span class=\"fr\"><span class=\"nu\">12</span><span class=\"de\">28</span></span>＝<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">7</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s05",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "2個とも白",
+  "問題文": "白い玉が5個、赤い玉が4個、合計9個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個とも白い玉である確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/6",
+   "5/18",
+   "4/9",
+   "5/9",
+   "13/18"
+  ],
+  "正解": 2,
+  "解説": [
+   "9個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₉C₂＝(9×8)/(2×1)＝36（通り）",
+   "この中で、2個とも白になる場合の数は",
+   "　₅C₂＝(5×4)/(2×1)＝10（通り）",
+   "よって、10/36＝5/18"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が5個、赤い玉が4個、合計9個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個とも白い玉である確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">6</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">18</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">9</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">9</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">13</span><span class=\"de\">18</span></span>"
+   ],
+   "解説": [
+    "9個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>9</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">9×8</span><span class=\"de\">2×1</span></span>＝36（通り）",
+    "この中で、2個とも白になる場合の数は",
+    "　<span class=\"cmb\"><sub>5</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">5×4</span><span class=\"de\">2×1</span></span>＝10（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">10</span><span class=\"de\">36</span></span>＝<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">18</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s06",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "2個とも赤",
+  "問題文": "白い玉が2個、赤い玉が5個、合計7個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個とも赤い玉である確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/21",
+   "5/21",
+   "2/7",
+   "10/21",
+   "11/21"
+  ],
+  "正解": 4,
+  "解説": [
+   "7個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₇C₂＝(7×6)/(2×1)＝21（通り）",
+   "この中で、2個とも赤になる場合の数は",
+   "　₅C₂＝(5×4)/(2×1)＝10（通り）",
+   "よって、10/21"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が2個、赤い玉が5個、合計7個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個とも赤い玉である確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">7</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">10</span><span class=\"de\">21</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">11</span><span class=\"de\">21</span></span>"
+   ],
+   "解説": [
+    "7個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>7</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">7×6</span><span class=\"de\">2×1</span></span>＝21（通り）",
+    "この中で、2個とも赤になる場合の数は",
+    "　<span class=\"cmb\"><sub>5</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">5×4</span><span class=\"de\">2×1</span></span>＝10（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">10</span><span class=\"de\">21</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s07",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "同じ色",
+  "問題文": "白い玉が6個、赤い玉が2個、合計8個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が同じになる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/28",
+   "2/7",
+   "3/7",
+   "15/28",
+   "4/7"
+  ],
+  "正解": 5,
+  "解説": [
+   "8個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₈C₂＝(8×7)/(2×1)＝28（通り）",
+   "この中で、2個の玉の色が同じになる場合の数は",
+   "白と白、赤と赤の場合があり、",
+   "　[1]白と白の場合の数は、₆C₂＝(6×5)/(2×1)＝15（通り）",
+   "　[2]赤と赤の場合の数は、₂C₂＝(2×1)/(2×1)＝1（通り）",
+   "[1]と[2]合わせて、16通り",
+   "よって、16/28＝4/7"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が6個、赤い玉が2個、合計8個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が同じになる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">28</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">7</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">7</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">15</span><span class=\"de\">28</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">7</span></span>"
+   ],
+   "解説": [
+    "8個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>8</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">8×7</span><span class=\"de\">2×1</span></span>＝28（通り）",
+    "この中で、2個の玉の色が同じになる場合の数は",
+    "白と白、赤と赤の場合があり、",
+    "　[1]白と白の場合の数は、<span class=\"cmb\"><sub>6</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">6×5</span><span class=\"de\">2×1</span></span>＝15（通り）",
+    "　[2]赤と赤の場合の数は、<span class=\"cmb\"><sub>2</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">2×1</span><span class=\"de\">2×1</span></span>＝1（通り）",
+    "[1]と[2]合わせて、16通り",
+    "よって、<span class=\"fr\"><span class=\"nu\">16</span><span class=\"de\">28</span></span>＝<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">7</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s08",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "異なる色",
+  "問題文": "白い玉が3個、赤い玉が7個、合計10個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/15",
+   "7/30",
+   "3/10",
+   "7/15",
+   "8/15"
+  ],
+  "正解": 4,
+  "解説": [
+   "10個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₁₀C₂＝(10×9)/(2×1)＝45（通り）",
+   "この中で、2個の玉の色が異なる場合の数は",
+   "白1個の選び方が3通り、赤1個の選び方が7通りなので、",
+   "　3×7＝21（通り）",
+   "よって、21/45＝7/15"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が3個、赤い玉が7個、合計10個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">30</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">10</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">8</span><span class=\"de\">15</span></span>"
+   ],
+   "解説": [
+    "10個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>10</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">10×9</span><span class=\"de\">2×1</span></span>＝45（通り）",
+    "この中で、2個の玉の色が異なる場合の数は",
+    "白1個の選び方が3通り、赤1個の選び方が7通りなので、",
+    "　3×7＝21（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">21</span><span class=\"de\">45</span></span>＝<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">15</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s09",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "2個とも赤",
+  "問題文": "白い玉が4個、赤い玉が6個、合計10個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個とも赤い玉である確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2/15",
+   "1/3",
+   "7/15",
+   "8/15",
+   "2/3"
+  ],
+  "正解": 2,
+  "解説": [
+   "10個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₁₀C₂＝(10×9)/(2×1)＝45（通り）",
+   "この中で、2個とも赤になる場合の数は",
+   "　₆C₂＝(6×5)/(2×1)＝15（通り）",
+   "よって、15/45＝1/3"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が4個、赤い玉が6個、合計10個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個とも赤い玉である確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">8</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>"
+   ],
+   "解説": [
+    "10個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>10</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">10×9</span><span class=\"de\">2×1</span></span>＝45（通り）",
+    "この中で、2個とも赤になる場合の数は",
+    "　<span class=\"cmb\"><sub>6</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">6×5</span><span class=\"de\">2×1</span></span>＝15（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">15</span><span class=\"de\">45</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "17-s10",
+  "種類": "スマホ",
+  "大問": 17,
+  "分野": "確率（玉を2個取り出す）",
+  "パターン": "異なる色",
+  "問題文": "白い玉が5個、赤い玉が5個、合計10個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2/9",
+   "5/18",
+   "4/9",
+   "1/2",
+   "5/9"
+  ],
+  "正解": 5,
+  "解説": [
+   "10個の玉から2個の玉を取り出すすべての場合の数は",
+   "　₁₀C₂＝(10×9)/(2×1)＝45（通り）",
+   "この中で、2個の玉の色が異なる場合の数は",
+   "白1個の選び方が5通り、赤1個の選び方が5通りなので、",
+   "　5×5＝25（通り）",
+   "よって、25/45＝5/9"
+  ],
+  "公式メモ": [
+   "確率＝あてはまる場合の数/すべての場合の数",
+   "同じ色＝（白と白）＋（赤と赤）",
+   "異なる色＝白の個数×赤の個数"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "白い玉が5個、赤い玉が5個、合計10個の同形の玉が入った袋がある。この袋の中から無作為に2個の玉を同時に取り出すとき、2個の玉の色が異なる確率として、正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">9</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">18</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">9</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">9</span></span>"
+   ],
+   "解説": [
+    "10個の玉から2個の玉を取り出すすべての場合の数は",
+    "　<span class=\"cmb\"><sub>10</sub><i>C</i><sub>2</sub></span>＝<span class=\"fr\"><span class=\"nu\">10×9</span><span class=\"de\">2×1</span></span>＝45（通り）",
+    "この中で、2個の玉の色が異なる場合の数は",
+    "白1個の選び方が5通り、赤1個の選び方が5通りなので、",
+    "　5×5＝25（通り）",
+    "よって、<span class=\"fr\"><span class=\"nu\">25</span><span class=\"de\">45</span></span>＝<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">9</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s01",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "sin∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝13、BC＝5、CA＝12のとき、sin∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "5/13",
+   "5/12",
+   "12/13",
+   "12/5",
+   "13/5"
+  ],
+  "正解": 1,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝13、高さ＝BC＝5、底辺＝CA＝12",
+   "sinA＝高さ/斜辺＝5/13"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝13、BC＝5、CA＝12のとき、sin∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">13</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">12</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">12</span><span class=\"de\">13</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">12</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">13</span><span class=\"de\">5</span></span>"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝13、高さ＝BC＝5、底辺＝CA＝12",
+    "sinA＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">斜辺</span></span>＝<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">13</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s02",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "tan∠B",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√13、BC＝2、CA＝3のとき、tan∠Bの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2/√13",
+   "2/3",
+   "3/√13",
+   "√13/3",
+   "3/2"
+  ],
+  "正解": 5,
+  "解説": [
+   "∠Bから見ると、",
+   "斜辺＝AB＝√13、高さ＝CA＝3、底辺＝BC＝2",
+   "tanB＝高さ/底辺＝3/2"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Bを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span>、BC＝2、CA＝3のとき、tan∠Bの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">2</span></span>"
+   ],
+   "解説": [
+    "∠Bから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span>、高さ＝CA＝3、底辺＝BC＝2",
+    "tanB＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">底辺</span></span>＝<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">2</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s03",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "cos∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝2、BC＝1、CA＝√3のとき、cos∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/2",
+   "1/√3",
+   "√3/2",
+   "√3",
+   "2"
+  ],
+  "正解": 3,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝2、高さ＝BC＝1、底辺＝CA＝√3",
+   "cosA＝底辺/斜辺＝√3/2"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝2、BC＝1、CA＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">3</span></span>のとき、cos∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">3</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">3</span></span></span><span class=\"de\">2</span></span>",
+    "<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">3</span></span>",
+    "2"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝2、高さ＝BC＝1、底辺＝CA＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">3</span></span>",
+    "cosA＝<span class=\"fr\"><span class=\"nu\">底辺</span><span class=\"de\">斜辺</span></span>＝<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">3</span></span></span><span class=\"de\">2</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s04",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "sin∠B",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√13、BC＝3、CA＝2のとき、sin∠Bの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2/√13",
+   "2/3",
+   "3/√13",
+   "3/2",
+   "√13/2"
+  ],
+  "正解": 1,
+  "解説": [
+   "∠Bから見ると、",
+   "斜辺＝AB＝√13、高さ＝CA＝2、底辺＝BC＝3",
+   "sinB＝高さ/斜辺＝2/√13"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Bを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span>、BC＝3、CA＝2のとき、sin∠Bの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span><span class=\"de\">2</span></span>"
+   ],
+   "解説": [
+    "∠Bから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span>、高さ＝CA＝2、底辺＝BC＝3",
+    "sinB＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">斜辺</span></span>＝<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">13</span></span></span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s05",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "tan∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√17、BC＝1、CA＝4のとき、tan∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/√17",
+   "1/4",
+   "4/√17",
+   "4",
+   "√17"
+  ],
+  "正解": 2,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝√17、高さ＝BC＝1、底辺＝CA＝4",
+   "tanA＝高さ/底辺＝1/4"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">17</span></span>、BC＝1、CA＝4のとき、tan∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">17</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">17</span></span></span></span>",
+    "4",
+    "<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">17</span></span>"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">17</span></span>、高さ＝BC＝1、底辺＝CA＝4",
+    "tanA＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">底辺</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s06",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "sin∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√5、BC＝2、CA＝1のとき、sin∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/√5",
+   "1/2",
+   "2/√5",
+   "√5/2",
+   "2"
+  ],
+  "正解": 3,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝√5、高さ＝BC＝2、底辺＝CA＝1",
+   "sinA＝高さ/斜辺＝2/√5"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">5</span></span>、BC＝2、CA＝1のとき、sin∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">5</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">5</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">5</span></span></span><span class=\"de\">2</span></span>",
+    "2"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">5</span></span>、高さ＝BC＝2、底辺＝CA＝1",
+    "sinA＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">斜辺</span></span>＝<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">5</span></span></span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s07",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "tan∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√34、BC＝3、CA＝5のとき、tan∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "3/√34",
+   "3/5",
+   "5/√34",
+   "5/3",
+   "√34/3"
+  ],
+  "正解": 2,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝√34、高さ＝BC＝3、底辺＝CA＝5",
+   "tanA＝高さ/底辺＝3/5"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">34</span></span>、BC＝3、CA＝5のとき、tan∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">34</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">34</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">34</span></span></span><span class=\"de\">3</span></span>"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">34</span></span>、高さ＝BC＝3、底辺＝CA＝5",
+    "tanA＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">底辺</span></span>＝<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">5</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s08",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "cos∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√10、BC＝1、CA＝3のとき、cos∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "1/√10",
+   "1/3",
+   "3/√10",
+   "3",
+   "√10"
+  ],
+  "正解": 3,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝√10、高さ＝BC＝1、底辺＝CA＝3",
+   "cosA＝底辺/斜辺＝3/√10"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">10</span></span>、BC＝1、CA＝3のとき、cos∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">10</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">10</span></span></span></span>",
+    "3",
+    "<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">10</span></span>"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">10</span></span>、高さ＝BC＝1、底辺＝CA＝3",
+    "cosA＝<span class=\"fr\"><span class=\"nu\">底辺</span><span class=\"de\">斜辺</span></span>＝<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">10</span></span></span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s09",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "cos∠A",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝17、BC＝15、CA＝8のとき、cos∠Aの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "8/17",
+   "8/15",
+   "15/17",
+   "17/15",
+   "15/8"
+  ],
+  "正解": 1,
+  "解説": [
+   "∠Aから見ると、",
+   "斜辺＝AB＝17、高さ＝BC＝15、底辺＝CA＝8",
+   "cosA＝底辺/斜辺＝8/17"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Aを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝17、BC＝15、CA＝8のとき、cos∠Aの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">8</span><span class=\"de\">17</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">8</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">15</span><span class=\"de\">17</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">17</span><span class=\"de\">15</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">15</span><span class=\"de\">8</span></span>"
+   ],
+   "解説": [
+    "∠Aから見ると、",
+    "斜辺＝AB＝17、高さ＝BC＝15、底辺＝CA＝8",
+    "cosA＝<span class=\"fr\"><span class=\"nu\">底辺</span><span class=\"de\">斜辺</span></span>＝<span class=\"fr\"><span class=\"nu\">8</span><span class=\"de\">17</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "18-s10",
+  "種類": "スマホ",
+  "大問": 18,
+  "分野": "三角比",
+  "パターン": "tan∠B",
+  "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝√29、BC＝5、CA＝2のとき、tan∠Bの値として正しいものはどれか。",
+  "式": [],
+  "選択肢": [
+   "2/√29",
+   "2/5",
+   "5/√29",
+   "5/2",
+   "√29/2"
+  ],
+  "正解": 2,
+  "解説": [
+   "∠Bから見ると、",
+   "斜辺＝AB＝√29、高さ＝CA＝2、底辺＝BC＝5",
+   "tanB＝高さ/底辺＝2/5"
+  ],
+  "公式メモ": [
+   "sin＝高さ/斜辺",
+   "cos＝底辺/斜辺",
+   "tan＝高さ/底辺"
+  ],
+  "図": "直角三角形（∠Bを左下、∠Cを右下の直角）",
+  "html": {
+   "問題文": "∠C＝90°の直角三角形ABCで、各辺の長さがAB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">29</span></span>、BC＝5、CA＝2のとき、tan∠Bの値として正しいものはどれか。",
+   "式": [],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">29</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">29</span></span></span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\"><span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">29</span></span></span><span class=\"de\">2</span></span>"
+   ],
+   "解説": [
+    "∠Bから見ると、",
+    "斜辺＝AB＝<span class=\"sq\"><span class=\"rs\">√</span><span class=\"rad\">29</span></span>、高さ＝CA＝2、底辺＝BC＝5",
+    "tanB＝<span class=\"fr\"><span class=\"nu\">高さ</span><span class=\"de\">底辺</span></span>＝<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s01",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "2/3時間の（　　　）倍は10分である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 1,
+  "解説": [
+   "2/3時間を分に直すと",
+   "1時間は60分なので、　60×2/3＝40（分）",
+   "つまり、「40分の（　　　）倍は10分である」",
+   "という問題になる。",
+   "よって、10÷40＝10/40＝1/4"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>時間の（　　　）倍は10分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>＝40（分）",
+    "つまり、「40分の（　　　）倍は10分である」",
+    "という問題になる。",
+    "よって、10÷40＝<span class=\"fr\"><span class=\"nu\">10</span><span class=\"de\">40</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s02",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "3/5時間の（　　　）倍は12分である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 2,
+  "解説": [
+   "3/5時間を分に直すと",
+   "1時間は60分なので、　60×3/5＝36（分）",
+   "つまり、「36分の（　　　）倍は12分である」",
+   "という問題になる。",
+   "よって、12÷36＝12/36＝1/3"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">5</span></span>時間の（　　　）倍は12分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">5</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">5</span></span>＝36（分）",
+    "つまり、「36分の（　　　）倍は12分である」",
+    "という問題になる。",
+    "よって、12÷36＝<span class=\"fr\"><span class=\"nu\">12</span><span class=\"de\">36</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s03",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "7/6時間の（　　　）倍は35分である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 3,
+  "解説": [
+   "7/6時間を分に直すと",
+   "1時間は60分なので、　60×7/6＝70（分）",
+   "つまり、「70分の（　　　）倍は35分である」",
+   "という問題になる。",
+   "よって、35÷70＝35/70＝1/2"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">6</span></span>時間の（　　　）倍は35分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">6</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">6</span></span>＝70（分）",
+    "つまり、「70分の（　　　）倍は35分である」",
+    "という問題になる。",
+    "よって、35÷70＝<span class=\"fr\"><span class=\"nu\">35</span><span class=\"de\">70</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s04",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "5/12時間の（　　　）倍は20分である。"
+  ],
+  "選択肢": [
+   "1/5",
+   "2/5",
+   "3/5",
+   "4/5",
+   "5/4"
+  ],
+  "正解": 4,
+  "解説": [
+   "5/12時間を分に直すと",
+   "1時間は60分なので、　60×5/12＝25（分）",
+   "つまり、「25分の（　　　）倍は20分である」",
+   "という問題になる。",
+   "よって、20÷25＝20/25＝4/5"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">12</span></span>時間の（　　　）倍は20分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">5</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">12</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">5</span><span class=\"de\">12</span></span>＝25（分）",
+    "つまり、「25分の（　　　）倍は20分である」",
+    "という問題になる。",
+    "よって、20÷25＝<span class=\"fr\"><span class=\"nu\">20</span><span class=\"de\">25</span></span>＝<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">5</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s05",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "分→秒",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "3/4分の（　　　）倍は30秒である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 4,
+  "解説": [
+   "3/4分を秒に直すと",
+   "1分は60秒なので、　60×3/4＝45（秒）",
+   "つまり、「45秒の（　　　）倍は30秒である」",
+   "という問題になる。",
+   "よって、30÷45＝30/45＝2/3"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>分の（　　　）倍は30秒である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>分を秒に直すと",
+    "1分は60秒なので、　60×<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>＝45（秒）",
+    "つまり、「45秒の（　　　）倍は30秒である」",
+    "という問題になる。",
+    "よって、30÷45＝<span class=\"fr\"><span class=\"nu\">30</span><span class=\"de\">45</span></span>＝<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s06",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "分→秒",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "4/3分の（　　　）倍は60秒である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 5,
+  "解説": [
+   "4/3分を秒に直すと",
+   "1分は60秒なので、　60×4/3＝80（秒）",
+   "つまり、「80秒の（　　　）倍は60秒である」",
+   "という問題になる。",
+   "よって、60÷80＝60/80＝3/4"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">3</span></span>分の（　　　）倍は60秒である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">3</span></span>分を秒に直すと",
+    "1分は60秒なので、　60×<span class=\"fr\"><span class=\"nu\">4</span><span class=\"de\">3</span></span>＝80（秒）",
+    "つまり、「80秒の（　　　）倍は60秒である」",
+    "という問題になる。",
+    "よって、60÷80＝<span class=\"fr\"><span class=\"nu\">60</span><span class=\"de\">80</span></span>＝<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s07",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "7/10時間の（　　　）倍は14分である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 2,
+  "解説": [
+   "7/10時間を分に直すと",
+   "1時間は60分なので、　60×7/10＝42（分）",
+   "つまり、「42分の（　　　）倍は14分である」",
+   "という問題になる。",
+   "よって、14÷42＝14/42＝1/3"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">10</span></span>時間の（　　　）倍は14分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">10</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">7</span><span class=\"de\">10</span></span>＝42（分）",
+    "つまり、「42分の（　　　）倍は14分である」",
+    "という問題になる。",
+    "よって、14÷42＝<span class=\"fr\"><span class=\"nu\">14</span><span class=\"de\">42</span></span>＝<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s08",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "3/10時間の（　　　）倍は12分である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 4,
+  "解説": [
+   "3/10時間を分に直すと",
+   "1時間は60分なので、　60×3/10＝18（分）",
+   "つまり、「18分の（　　　）倍は12分である」",
+   "という問題になる。",
+   "よって、12÷18＝12/18＝2/3"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">10</span></span>時間の（　　　）倍は12分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">10</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">10</span></span>＝18（分）",
+    "つまり、「18分の（　　　）倍は12分である」",
+    "という問題になる。",
+    "よって、12÷18＝<span class=\"fr\"><span class=\"nu\">12</span><span class=\"de\">18</span></span>＝<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s09",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "分→秒",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "2/5分の（　　　）倍は18秒である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 5,
+  "解説": [
+   "2/5分を秒に直すと",
+   "1分は60秒なので、　60×2/5＝24（秒）",
+   "つまり、「24秒の（　　　）倍は18秒である」",
+   "という問題になる。",
+   "よって、18÷24＝18/24＝3/4"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>分の（　　　）倍は18秒である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>分を秒に直すと",
+    "1分は60秒なので、　60×<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">5</span></span>＝24（秒）",
+    "つまり、「24秒の（　　　）倍は18秒である」",
+    "という問題になる。",
+    "よって、18÷24＝<span class=\"fr\"><span class=\"nu\">18</span><span class=\"de\">24</span></span>＝<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "19-s10",
+  "種類": "スマホ",
+  "大問": 19,
+  "分野": "時間と割合",
+  "パターン": "時間→分",
+  "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+  "式": [
+   "9/10時間の（　　　）倍は36分である。"
+  ],
+  "選択肢": [
+   "1/4",
+   "1/3",
+   "1/2",
+   "2/3",
+   "3/4"
+  ],
+  "正解": 4,
+  "解説": [
+   "9/10時間を分に直すと",
+   "1時間は60分なので、　60×9/10＝54（分）",
+   "つまり、「54分の（　　　）倍は36分である」",
+   "という問題になる。",
+   "よって、36÷54＝36/54＝2/3"
+  ],
+  "公式メモ": [
+   "1時間＝60分",
+   "1分＝60秒",
+   "（　）倍＝くらべる量/もとにする量"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次の文の（　　　）に入る数として、正しいものはどれか。",
+   "式": [
+    "<span class=\"fr\"><span class=\"nu\">9</span><span class=\"de\">10</span></span>時間の（　　　）倍は36分である。"
+   ],
+   "選択肢": [
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">4</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">1</span><span class=\"de\">2</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>",
+    "<span class=\"fr\"><span class=\"nu\">3</span><span class=\"de\">4</span></span>"
+   ],
+   "解説": [
+    "<span class=\"fr\"><span class=\"nu\">9</span><span class=\"de\">10</span></span>時間を分に直すと",
+    "1時間は60分なので、　60×<span class=\"fr\"><span class=\"nu\">9</span><span class=\"de\">10</span></span>＝54（分）",
+    "つまり、「54分の（　　　）倍は36分である」",
+    "という問題になる。",
+    "よって、36÷54＝<span class=\"fr\"><span class=\"nu\">36</span><span class=\"de\">54</span></span>＝<span class=\"fr\"><span class=\"nu\">2</span><span class=\"de\">3</span></span>"
+   ]
+  }
+ },
+ {
+  "id": "20-s01",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "最頻値",
+  "問題文": "次のデータは、10人の小テストの採点結果である。このデータの最頻値として、正しいものはどれか。",
+  "式": [
+   "7, 5, 8, 4, 7, 6, 9, 7, 3, 5"
+  ],
+  "選択肢": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "正解": 3,
+  "解説": [
+   "小さい順に並び変えると",
+   "　3, 4, 5, 5, 6, 7, 7, 7, 8, 9",
+   "7が3回でいちばん多いので、最頻値は7"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、10人の小テストの採点結果である。このデータの最頻値として、正しいものはどれか。",
+   "式": [
+    "7, 5, 8, 4, 7, 6, 9, 7, 3, 5"
+   ],
+   "選択肢": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　3, 4, 5, 5, 6, 7, 7, 7, 8, 9",
+    "7が3回でいちばん多いので、最頻値は7"
+   ]
+  }
+ },
+ {
+  "id": "20-s02",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "最頻値",
+  "問題文": "次のデータは、12人の小テストの採点結果である。このデータの最頻値として、正しいものはどれか。",
+  "式": [
+   "3, 8, 6, 2, 8, 5, 9, 1, 8, 4, 7, 6"
+  ],
+  "選択肢": [
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "正解": 4,
+  "解説": [
+   "小さい順に並び変えると",
+   "　1, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8, 9",
+   "8が3回でいちばん多いので、最頻値は8"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、12人の小テストの採点結果である。このデータの最頻値として、正しいものはどれか。",
+   "式": [
+    "3, 8, 6, 2, 8, 5, 9, 1, 8, 4, 7, 6"
+   ],
+   "選択肢": [
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　1, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8, 9",
+    "8が3回でいちばん多いので、最頻値は8"
+   ]
+  }
+ },
+ {
+  "id": "20-s03",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "最頻値",
+  "問題文": "次のデータは、15人の小テストの採点結果である。このデータの最頻値として、正しいものはどれか。",
+  "式": [
+   "5, 2, 9, 4, 6, 3, 4, 8, 4, 1, 7, 6, 4, 9, 2"
+  ],
+  "選択肢": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "正解": 3,
+  "解説": [
+   "小さい順に並び変えると",
+   "　1, 2, 2, 3, 4, 4, 4, 4, 5, 6, 6, 7, 8, 9, 9",
+   "4が4回でいちばん多いので、最頻値は4"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、15人の小テストの採点結果である。このデータの最頻値として、正しいものはどれか。",
+   "式": [
+    "5, 2, 9, 4, 6, 3, 4, 8, 4, 1, 7, 6, 4, 9, 2"
+   ],
+   "選択肢": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　1, 2, 2, 3, 4, 4, 4, 4, 5, 6, 6, 7, 8, 9, 9",
+    "4が4回でいちばん多いので、最頻値は4"
+   ]
+  }
+ },
+ {
+  "id": "20-s04",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "平均値",
+  "問題文": "次のデータは、5人の小テストの採点結果である。このデータの平均値として、正しいものはどれか。",
+  "式": [
+   "3, 9, 5, 8, 4"
+  ],
+  "選択肢": [
+   "5.6",
+   "5.8",
+   "6.0",
+   "6.2",
+   "6.4"
+  ],
+  "正解": 2,
+  "解説": [
+   "合計は、　3＋9＋5＋8＋4＝29",
+   "平均値は、　29÷5＝5.8"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、5人の小テストの採点結果である。このデータの平均値として、正しいものはどれか。",
+   "式": [
+    "3, 9, 5, 8, 4"
+   ],
+   "選択肢": [
+    "5.6",
+    "5.8",
+    "6.0",
+    "6.2",
+    "6.4"
+   ],
+   "解説": [
+    "合計は、　3＋9＋5＋8＋4＝29",
+    "平均値は、　29÷5＝5.8"
+   ]
+  }
+ },
+ {
+  "id": "20-s05",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "平均値",
+  "問題文": "次のデータは、5人の小テストの採点結果である。このデータの平均値として、正しいものはどれか。",
+  "式": [
+   "6, 1, 8, 7, 9"
+  ],
+  "選択肢": [
+   "5.6",
+   "5.8",
+   "6.0",
+   "6.2",
+   "6.4"
+  ],
+  "正解": 4,
+  "解説": [
+   "合計は、　6＋1＋8＋7＋9＝31",
+   "平均値は、　31÷5＝6.2"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、5人の小テストの採点結果である。このデータの平均値として、正しいものはどれか。",
+   "式": [
+    "6, 1, 8, 7, 9"
+   ],
+   "選択肢": [
+    "5.6",
+    "5.8",
+    "6.0",
+    "6.2",
+    "6.4"
+   ],
+   "解説": [
+    "合計は、　6＋1＋8＋7＋9＝31",
+    "平均値は、　31÷5＝6.2"
+   ]
+  }
+ },
+ {
+  "id": "20-s06",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "平均値",
+  "問題文": "次のデータは、6人の小テストの採点結果である。このデータの平均値として、正しいものはどれか。",
+  "式": [
+   "4, 7, 2, 9, 5, 6"
+  ],
+  "選択肢": [
+   "5.5",
+   "5.7",
+   "5.9",
+   "6.1",
+   "6.3"
+  ],
+  "正解": 1,
+  "解説": [
+   "合計は、　4＋7＋2＋9＋5＋6＝33",
+   "平均値は、　33÷6＝5.5"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、6人の小テストの採点結果である。このデータの平均値として、正しいものはどれか。",
+   "式": [
+    "4, 7, 2, 9, 5, 6"
+   ],
+   "選択肢": [
+    "5.5",
+    "5.7",
+    "5.9",
+    "6.1",
+    "6.3"
+   ],
+   "解説": [
+    "合計は、　4＋7＋2＋9＋5＋6＝33",
+    "平均値は、　33÷6＝5.5"
+   ]
+  }
+ },
+ {
+  "id": "20-s07",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "中央値",
+  "問題文": "次のデータは、7人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+  "式": [
+   "9, 4, 1, 7, 3, 8, 6"
+  ],
+  "選択肢": [
+   "3",
+   "4",
+   "6",
+   "7",
+   "8"
+  ],
+  "正解": 3,
+  "解説": [
+   "小さい順に並び変えると",
+   "　1, 3, 4, 6, 7, 8, 9",
+   "7人なので、真ん中は4番目",
+   "よって、中央値は6"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、7人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+   "式": [
+    "9, 4, 1, 7, 3, 8, 6"
+   ],
+   "選択肢": [
+    "3",
+    "4",
+    "6",
+    "7",
+    "8"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　1, 3, 4, 6, 7, 8, 9",
+    "7人なので、真ん中は4番目",
+    "よって、中央値は6"
+   ]
+  }
+ },
+ {
+  "id": "20-s08",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "中央値",
+  "問題文": "次のデータは、9人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+  "式": [
+   "2, 8, 5, 10, 3, 7, 9, 4, 6"
+  ],
+  "選択肢": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8"
+  ],
+  "正解": 3,
+  "解説": [
+   "小さい順に並び変えると",
+   "　2, 3, 4, 5, 6, 7, 8, 9, 10",
+   "9人なので、真ん中は5番目",
+   "よって、中央値は6"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、9人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+   "式": [
+    "2, 8, 5, 10, 3, 7, 9, 4, 6"
+   ],
+   "選択肢": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　2, 3, 4, 5, 6, 7, 8, 9, 10",
+    "9人なので、真ん中は5番目",
+    "よって、中央値は6"
+   ]
+  }
+ },
+ {
+  "id": "20-s09",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "中央値",
+  "問題文": "次のデータは、8人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+  "式": [
+   "7, 2, 9, 4, 8, 1, 6, 3"
+  ],
+  "選択肢": [
+   "4.5",
+   "5",
+   "5.5",
+   "6",
+   "6.5"
+  ],
+  "正解": 2,
+  "解説": [
+   "小さい順に並び変えると",
+   "　1, 2, 3, 4, 6, 7, 8, 9",
+   "8人なので、真ん中は4番目と5番目",
+   "よって、中央値は（4＋6）÷2＝5"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、8人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+   "式": [
+    "7, 2, 9, 4, 8, 1, 6, 3"
+   ],
+   "選択肢": [
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　1, 2, 3, 4, 6, 7, 8, 9",
+    "8人なので、真ん中は4番目と5番目",
+    "よって、中央値は（4＋6）÷2＝5"
+   ]
+  }
+ },
+ {
+  "id": "20-s10",
+  "種類": "スマホ",
+  "大問": 20,
+  "分野": "データの代表値",
+  "パターン": "中央値",
+  "問題文": "次のデータは、6人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+  "式": [
+   "8, 3, 10, 5, 7, 2"
+  ],
+  "選択肢": [
+   "4.5",
+   "5",
+   "5.5",
+   "6",
+   "6.5"
+  ],
+  "正解": 4,
+  "解説": [
+   "小さい順に並び変えると",
+   "　2, 3, 5, 7, 8, 10",
+   "6人なので、真ん中は3番目と4番目",
+   "よって、中央値は（5＋7）÷2＝6"
+  ],
+  "公式メモ": [
+   "最頻値：いちばん多く出てくる値",
+   "平均値：合計÷人数",
+   "中央値：小さい順に並べた真ん中の値",
+   "（人数が偶数なら真ん中2つの平均）"
+  ],
+  "図": "",
+  "html": {
+   "問題文": "次のデータは、6人の小テストの採点結果である。このデータの中央値として、正しいものはどれか。",
+   "式": [
+    "8, 3, 10, 5, 7, 2"
+   ],
+   "選択肢": [
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5"
+   ],
+   "解説": [
+    "小さい順に並び変えると",
+    "　2, 3, 5, 7, 8, 10",
+    "6人なので、真ん中は3番目と4番目",
+    "よって、中央値は（5＋7）÷2＝6"
+   ]
+  }
+ }
+]</script>
+<script>"use strict";
+const $ = id => document.getElementById(id);
+const app = $("app"), modal = $("modal");
+const questions = JSON.parse($("data").textContent);
+const byId = Object.fromEntries(questions.map(q => [q.id,q]));
+const groups = Array.from({length:10},(_,i)=>questions.filter(q=>q.大問===11+i));
+const key = "taichi.jieikan.math.v1";
+const initial = () => ({bags:{},runs:{},active:null,wrong:[],seen:[],count:0,correct:0});
+function load(){
+  try { return JSON.parse(localStorage.getItem(key)) || initial() }
+  catch { $("warning").hidden=false; return initial() }
+}
+let state=load();
+function save(){
+  try{localStorage.setItem(key, JSON.stringify(state))}
+  catch{$("warning").hidden=false}
+}
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+const action = (id,label,css="primary")=>`<button class="${css}" data-act="${id}">${label}</button>`;
+const lines = list => list.map(s=>`<div>${s}</div>`).join("");
+const modeTitle = mode => mode==="main"?"10問チャレンジ":mode==="review"?"復習":"分野別練習";
+function render(html,home=false){
+  $("nav").innerHTML=home?icon("help")+"使い方":icon("home")+"ホーム";
+  $("nav").onclick=home?help:goHome;
+  app.innerHTML=html;
+  app.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function goHome(){
+  const wasActive=state.active;
+  if(state.active==="review") delete state.runs.review;
+  state.active=null;
+  if(wasActive)save();
+  const {count,correct,wrong,seen,runs}=state;
+  const num=(name,value,unit)=>`<div><span class="small">${name}</span><span class="num">${value}<span class="unit">${unit}</span></span></div>`;
+  render(`<section class="hero">
+    ${$("landscape").innerHTML}
+    <h1><b>10</b>問チャレンジ</h1>
+    <p>大問11〜20から1問ずつ出題</p>
+    ${action("main",icon("play")+(runs.main?"続きから（"+runs.main.ids.length+"問目）":"演習をはじめる"))}
+  </section>
+  <div class="modes">
+    ${action("topics",icon("books")+'<span><strong>分野別練習</strong><span class="small">大問を選んで10問</span></span>',"panel card")}
+    ${action("review",icon("review")+`<span><strong>復習</strong><span class="small">まちがえた問題　${wrong.length}問</span></span>`,"panel card")}
+  </div>
+  <section>
+   <div class="pair"><h2 class="sectiontitle">${icon("chart")}学習記録</h2><button class="sub" id="reset" data-act="reset">${icon("reset")}記録をリセット</button></div>
+   <div class="panel records">
+    <div class="numbers">${num("解答数",count,"問")}${num("正解数",correct,"問")}${num("正答率",count?Math.round(correct/count*100):"–","%")}</div>
+    <div class="meter">
+     <div class="pair"><span class="small">解いた問題</span><strong><span class="accent">${seen.length}</span> / 100問</strong></div>
+     <div class="track"><div style="width:${seen.length}%"></div></div>
+    </div>
+   </div>
+  </section><p class="foot">学習記録はこのブラウザに保存されます。</p>`,true);
+}
+function topics(){
+  render(`<section class="content"><h1>分野別練習</h1><p class="small">練習する大問を選んでください。各10問です。</p><div class="fields">${groups.map(([q])=>{
+    const mode="field"+q.大問,run=state.runs[mode];
+    return action(mode,`<span class="tag">大問${q.大問}</span><span>${q.分野}${run?`<small>${run.ids.length}問目から再開</small>`:""}</span>`,"panel topic");
+  }).join("")}</div>${action("home","ホームに戻る","secondary")}</section>`);
+}
+// 表示する時点で1問だけ取り出す。通常演習と分野別は別々に管理。
+function draw(mode,n){
+  const bag=state.bags[mode+":"+n]??={left:[],last:null};
+  if(!bag.left.length) bag.left=groups[n-11].map(q=>q.id);
+  const pool=bag.left.length===10?bag.left.filter(id=>id!==bag.last):bag.left;
+  bag.last=pool[Math.floor(Math.random()*pool.length)];
+  bag.left.splice(bag.left.indexOf(bag.last),1);
+  return bag.last;
+}
+function advance(run){
+  const index=run.ids.length;
+  const id=run.queue?run.queue[index]:draw(run.mode,run.mode==="main"?11+index: Number(run.mode.slice(5)));
+  run.ids.push(id);
+  save();
+  quiz(run);
+}
+function start(mode,queue){
+  if(mode==="review"&&!queue) queue=state.wrong.slice();
+  if(queue&&!queue.length) return popup("復習する問題はありません","まちがえた問題がここに集まります。復習で正解すると一覧から消えます。");
+  state.active=mode;
+  if(state.runs[mode]){save();return quiz(state.runs[mode])}
+  const run={mode,queue,ids:[],choices:[],total:queue?queue.length:10};
+  state.runs[mode]=run;
+  advance(run);
+}
+function diagram(q){
+  if(!q.図) return "";
+  if(q.大問===13) return `<svg class="figure" role="img" aria-label="ベン図。A∩Bは重なる部分、A∪Bはどちらかに入る部分" viewBox="0 0 310 106">
+   ${[0,1].map(i=>`<g transform="translate(${i*157} 0)">
+   <g fill="#95e5d6">${i?'<circle cx="51" cy="40" r="35"/><circle cx="99" cy="40" r="35"/>':'<path d="M75 14.525A35 35 0 0 1 75 65.475A35 35 0 0 1 75 14.525"/>'}</g>
+   <g fill="none" stroke="#24556a" stroke-width="2"><circle cx="51" cy="40" r="35"/><circle cx="99" cy="40" r="35"/></g>
+   <g text-anchor="middle"><text x="42" y="46">A</text><text x="108" y="46">B</text><text x="75" y="99">A${i?"∪":"∩"}B</text></g></g>`).join("")}</svg>`;
+  const [,ab,bc,ca]=q.問題文.match(/AB＝([√\d]+)、BC＝([√\d]+)、CA＝([√\d]+)/);
+  const a=q.図.includes("∠Aを左下");
+  const label=(s,x,y)=>`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`+
+    (s.startsWith("√")?`<path stroke="currentColor" d="M${x+6-(s.length-1)*5} ${y-16}h${10*(s.length-1)}"/>`:"");
+  return `<svg class="figure triangle" role="img" aria-label="${q.図}、AB＝${ab}、BC＝${bc}、CA＝${ca}" viewBox="0 0 250 151">
+    <path d="M25 119H194V19Z" stroke="#264962" stroke-width="2.2" fill="#f4fbfc" stroke-linejoin="round"/>
+    <path d="M60 119A35 35 0 0 0 55.1 101.2L25 119Z" stroke="#00877e" stroke-width="2" fill="#a2edda"/>
+    <path d="M181 119V106H194" stroke="#264962" stroke-width="2" fill="none"/>
+    <g font-style="italic">${label(a?"A":"B",14,135)}${label(a?"B":"A",199,16)}${label("C",201,137)}</g>
+    ${label(ab,94,55)}${label(a?bc:ca,220,78)}${label(a?ca:bc,111,143)}</svg>`;
+}
+function promptHTML(q){
+  return `<div class="question panel"><p>${q.html.問題文}</p>${q.式.length?`<div class="expression">${lines(q.html.式)}</div>`:""}${diagram(q)}</div>`;
+}
+function memoLine(s){
+  if(!s.includes("/")) return s;
+  const [prefix,frac]=s.split("＝");
+  const [num,den]=frac.split("/");
+  return prefix+'＝<span class="fr"><span class="nu">'+num+'</span><span class="de">'+den+'</span></span>';
+}
+function solution(q){
+  return `<div class="pink"><div class="answer">答え　(${q.正解}) ${q.html.選択肢[q.正解-1]}</div>
+    <div class="explain">${lines(q.html.解説)}</div></div>
+    <section class="memo"><h3>${icon("note")}公式メモ</h3>${lines(q.公式メモ.map(memoLine))}</section>`;
+}
+const current=run=>byId[run.ids.at(-1)];
+function quiz(run){
+  const q=current(run),i=run.ids.length;
+  const steps=Array.from({length:run.total},(_,j)=>{
+    const cls=j<run.choices.length?(run.choices[j]===byId[run.ids[j]].正解?"ok":"miss"):j===i-1?"now":"";
+    return '<div class="step '+cls+'"></div>';
+  });
+  render(`<div class="content q${q.大問}">
+   <h1 class="head"><span class="tag">大問${q.大問}</span><span>${q.分野}</span><span class="count"><b>${i}</b> / ${run.total}</span></h1>
+   <div class="steps" aria-hidden="true">${steps.join("")}</div>
+   ${promptHTML(q)}
+   <div class="choices">${q.html.選択肢.map((v,j)=>action("pick"+(j+1),`<span class="index">(${j+1})</span><span class="value">${v}</span>`,"option")).join("")}</div>
+   <div id="after"></div></div>`);
+  if(run.choices.length===i) feedback(run);
+}
+function answer(run,pick){
+  if(!run || run.choices.length===run.ids.length)return;
+  const q=current(run);
+  run.choices.push(pick);
+  state.count++;
+  if(!state.seen.includes(q.id)) state.seen.push(q.id);
+  if(pick===q.正解){
+    state.correct++;
+    state.wrong=state.wrong.filter(id=>id!==q.id);
+  }else if(!state.wrong.includes(q.id)) state.wrong.push(q.id);
+  save();
+  feedback(run);
+}
+function feedback(run){
+  const q=current(run),pick=run.choices.at(-1),ok=pick===q.正解;
+  document.querySelectorAll(".option").forEach((button,j)=>{
+    button.disabled=true;
+    const right=j+1===q.正解;
+    if(right||j+1===pick){
+      button.classList.add(right?"right":"wrong");
+      button.insertAdjacentHTML("beforeend",`<span class="mark">${right?"○":"×"}</span>`);
+    }
+  });
+  document.querySelectorAll(".step")[run.ids.length-1].className="step "+(ok?"ok":"miss");
+  $("after").innerHTML=`<section class="feedback panel" tabindex="-1">
+    <h2 class="verdict ${ok?"right":"wrong"}">${ok?"○ 正解！":"× 不正解"}</h2>${solution(q)}</section>
+    <div class="next">${action("next",run.ids.length===run.total?"結果を見る":"次の問題へ")}</div>`;
+  const panel=document.querySelector(".feedback");
+  panel.focus({preventScroll:true});
+  panel.scrollIntoView({block:"start"});
+}
+function next(run){
+  if(!run||run.ids.length!==run.choices.length)return;
+  if(run.ids.length<run.total)return advance(run);
+  const missed=run.ids.filter((id,j)=>byId[id].正解!==run.choices[j]);
+  const review=missed.filter(id=>state.wrong.includes(id));
+  delete state.runs[run.mode];
+  state.active=null;
+  save();
+  render(`<section class="content"><div class="panel result">
+    <p>${modeTitle(run.mode)}の結果</p>
+    <h1>${run.total}問中<b>${run.total-missed.length}</b>問正解</h1>
+    ${missed.length?"":"<strong class='accent'>全問正解です！</strong>"}
+    <div class="actions">
+     ${review.length?action("retry","まちがえた"+review.length+"問を復習"):""}
+     ${run.queue?"":action(run.mode,"もう一度挑戦",review.length?"secondary":"primary")}
+     ${action("home","ホームに戻る","secondary")}</div></div>
+    <h2>まちがえた問題（${missed.length}問）</h2>
+    ${missed.map(id=>{
+      const q=byId[id],j=run.ids.indexOf(id),pick=run.choices[j];
+      return `<details class="panel q${q.大問}"><summary>${j+1}問目　大問${q.大問}　${q.分野}<div class="small">${q.パターン}　選択 (${pick}) ／ 正解 (${q.正解})</div></summary>
+      ${promptHTML(q)}<p>あなたの答え　(${pick}) ${q.html.選択肢[pick-1]}</p><div class="feedback">${solution(q)}</div></details>`;
+    }).join("")}</section>`);
+  if(review.length)document.querySelector('[data-act="retry"]').onclick=()=>start("review",review);
+}
+function popup(title,text,reset=false){
+  modal.innerHTML=`<h2 id="dialogTitle">${title}</h2><p>${text}</p><div class="actions">
+  ${action("close",reset?"キャンセル":"閉じる","secondary")}${reset?action("clear","リセットする","primary danger"):""}</div>`;
+  modal.showModal();
+}
+function help(){
+  popup("使い方","<b>10問チャレンジ</b><br>大問11から20まで順番に1問ずつ。各大問で10種類すべてが出るまで同じ問題は出ません。</p><p><b>分野別練習</b><br>選んだ大問の10問をランダムに出題します。チャレンジとは別に進み、どちらも続きから解けます。</p><p><b>復習</b><br>まちがえた問題を解き直せます。正解すると復習の対象から外れます。</p><p>解答数と正答率には復習も含みます。「解いた問題」は同じ問題を1回だけ数えます。");
+}
+$("brand").onclick=goHome;
+document.addEventListener("click",e=>{
+  const act=e.target.closest("button")?.dataset.act;
+  if(!act||act==="retry")return;
+  const run=state.runs[state.active];
+  if(act==="home")goHome();
+  else if(act==="topics")topics();
+  else if(act==="reset")popup("記録をリセットしますか？","出題履歴、途中の演習、成績、復習する問題をすべて消します。元には戻せません。",true);
+  else if(act==="close")modal.close();
+  else if(act==="clear"){modal.close();state=initial();save();goHome()}
+  else if(act==="next")next(run);
+  else if(act.startsWith("pick"))answer(run,Number(act.slice(4)));
+  else start(act);
+});
+function restore(){
+  const run=state.runs[state.active];
+  if(run)quiz(run);else goHome();
+}
+window.addEventListener("storage",event=>{
+  if(event.key!==key && event.key!==null)return;
+  if(modal.open)modal.close();
+  state=load();
+  restore();
+});
+restore();
+
+
+</script>
+</body></html>
