@@ -107,7 +107,7 @@ sup,sub{font-size:.7em;line-height:0}
 .explain>div+div,.memo>div+div{margin-top:5px}
 .memo{padding:14px 17px;background:#f6fbfa;border:1.5px solid #a9d8d2;border-radius:12px;margin-top:18px;font-size:1.025rem}
 .memo h3{font-size:1.05rem;margin-bottom:6px}
-.next{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 18%);z-index:1}
+.next{position:static;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 18%);z-index:1}
 main.wrap:has(.next){padding-bottom:0}
 .result{text-align:center;padding:24px;margin-bottom:22px}
 .result h1{margin:8px auto;font-size:1.7rem}
@@ -185,6 +185,31 @@ dialog::backdrop{background:#10273975}
 }
 
 
+.op{display:inline-block;position:relative;width:.82em;text-align:center;color:transparent;vertical-align:baseline;font:inherit;line-height:1}
+.op::before{content:"";position:absolute;width:.59em;left:.115em;height:.065em;top:50%;background:var(--sign,var(--ink));transform:translateY(-50%)}
+.op.plus::after{content:"";position:absolute;left:50%;height:.59em;width:.065em;top:50%;background:var(--sign,var(--ink));transform:translate(-50%,-50%)}
+.pink{--sign:var(--pink)}
+.right{--sign:#00796b}
+.wrong{--sign:#b42654}
+.keep,.lengths,.setline,.q11 .expression,.q12 .expression,.q14 .expression{white-space:nowrap}
+.setline{display:block;margin-left:.65em}
+.lengths{letter-spacing:-.025em}
+.question p,.explain>div,.memo>div{text-wrap:pretty;line-break:strict;word-break:normal;overflow-wrap:normal}
+.q13 .value{font-family:"Times New Roman",serif;font-variant-numeric:tabular-nums}
+.q13 .question p,.q18 .question p{line-height:1.85}
+.q19 .expression{font-size:clamp(1rem,4.6vw,1.2rem)}
+.option{position:relative;padding-right:42px;border-width:2px}
+.option .mark{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.option.right{background:#e1f9e9;color:#096c3c;border-color:#179858;--sign:#096c3c}
+.again{color:#a62348;text-align:center;margin-top:12px}
+.feedback .figure{margin-top:18px}
+@media(max-width:370px){.lengths{font-size:.93em}.q13 .value{font-size:1rem}.setline{margin-left:0}}
+.q11 .explain,.q12 .explain,.q14 .explain,.q13 .explain,.q13 .answer{font-family:"Times New Roman","Yu Mincho",serif}
+.q13 .answer,.q13 .explain{font-size:1.05rem}
+.q11 .explain>div,.q12 .explain>div,.q14 .explain>div{word-break:keep-all;overflow-wrap:anywhere}
+.q18 .question p{line-height:1.7}
+.q20 .expression{font-variant-numeric:tabular-nums;text-wrap:balance}
+@media(max-width:370px){.q13 .value{font-size:.98rem}.q18 .question p{font-size:1.03rem}}
 </style>
 </head>
 <body>
@@ -5117,6 +5142,7 @@ function render(html,home=false){
   $("nav").innerHTML=home?icon("help")+"使い方":icon("home")+"ホーム";
   $("nav").onclick=home?help:goHome;
   app.innerHTML=html;
+  app.querySelectorAll(".question,.value,.feedback,details p").forEach(typeset);
   app.focus({preventScroll:true});
   window.scrollTo(0,0);
 }
@@ -5166,6 +5192,7 @@ function draw(mode,n){
 function advance(run){
   const index=run.ids.length;
   const id=run.queue?run.queue[index]:draw(run.mode,run.mode==="main"?11+index: Number(run.mode.slice(5)));
+  run.tried=[];
   run.ids.push(id);
   save();
   quiz(run);
@@ -5197,8 +5224,39 @@ function diagram(q){
     <g font-style="italic">${label(a?"A":"B",14,135)}${label(a?"B":"A",199,16)}${label("C",201,137)}</g>
     ${label(ab,94,55)}${label(a?bc:ca,220,78)}${label(a?ca:bc,111,143)}</svg>`;
 }
+function wording(q){
+  let s=q.html.問題文;
+  if(q.大問===13){
+    const [intro,a,b,tail]=s.split("、",4);
+    const [c,end]=tail.split("とする。");
+    const ask=s.slice(s.lastIndexOf("、")+1);
+    return intro+"、"+[a+"、",b+"、",c+"とする。"].map(t=>'<span class="setline">'+t+'</span>').join("")+end+"、"+'<span class="keep">'+ask.replace(" として","として</span>");
+  }
+  if(q.大問===17)s=s.replace("個、赤い","個あり、赤い");
+  if(q.大問===18)s=s.replace(/各辺の長さが(.+)のとき、/,'<span class="keep">各辺の長さが</span><span class="lengths">$1</span><span class="keep">のとき、</span>');
+  return s;
+}
+// 数式の記号はフォントに左右されない同じ幅にする。
+function typeset(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+    if(node.parentElement.closest("svg,.op,.keep,.rs"))continue;
+    const parts=node.data.split(/([＋−]|正しいものはどれか。|次のデータは、|小テストの|採点結果である。|次の文の|同時に選ぶ|場合の数として、|並べ方の数として、|選び方の数として、|原価の|利益を見込んで|定価を付けた。|この商品を|定価の|売ったときの|売値として、|利益として、|のとき、|次の式を|因数分解した答えとして、|次の不等式を|解いた答えとして、|次の２次方程式の解として、|全体集合Uを|20以下の自然数とし、|このとき、|このデータの|平均値として、|最頻値として、|中央値として、|直角三角形ABCで、|∠C＝90°の|(?:sin|cos|tan)∠[AB]の値として|（　+）|に入る数として、|\d+(?:人|個|冊|円|割引?|倍|分|時間|種類|枚|列|通り))/g);
+    if(parts.length<2)continue;
+    node.replaceWith(...parts.map((str,i)=>{
+      if(i%2===0)return str;
+      const span=document.createElement("span");
+      span.className=/^[＋−]$/.test(str)?"op":"keep";
+      if(str==="＋")span.classList.add("plus");
+      span.textContent=str;
+      return span;
+    }));
+  }
+}
 function promptHTML(q){
-  return `<div class="question panel"><p>${q.html.問題文}</p>${q.式.length?`<div class="expression">${lines(q.html.式)}</div>`:""}${diagram(q)}</div>`;
+  return `<div class="question panel"><p>${wording(q)}</p>${q.式.length?`<div class="expression">${lines(q.html.式)}</div>`:""}</div>`;
 }
 function memoLine(s){
   if(!s.includes("/")) return s;
@@ -5208,7 +5266,7 @@ function memoLine(s){
 }
 function solution(q){
   return `<div class="pink"><div class="answer">答え　(${q.正解}) ${q.html.選択肢[q.正解-1]}</div>
-    <div class="explain">${lines(q.html.解説)}</div></div>
+    <div class="explain">${lines(q.html.解説)}</div></div>${diagram(q)}
     <section class="memo"><h3>${icon("note")}公式メモ</h3>${lines(q.公式メモ.map(memoLine))}</section>`;
 }
 const current=run=>byId[run.ids.at(-1)];
@@ -5224,38 +5282,61 @@ function quiz(run){
    ${promptHTML(q)}
    <div class="choices">${q.html.選択肢.map((v,j)=>action("pick"+(j+1),`<span class="index">(${j+1})</span><span class="value">${v}</span>`,"option")).join("")}</div>
    <div id="after"></div></div>`);
+  // 旧版ですぐ答えを出していた途中の誤答も、選び直せるようにする。
+  if(run.choices.length===i && !run.tried && run.choices.at(-1)!==q.正解){
+    run.tried=[run.choices.pop()];
+    save();
+  }
   if(run.choices.length===i) feedback(run);
+  else if(run.tried?.length)markWrong(run);
 }
 function answer(run,pick){
   if(!run || run.choices.length===run.ids.length)return;
   const q=current(run);
-  run.choices.push(pick);
-  state.count++;
-  if(!state.seen.includes(q.id)) state.seen.push(q.id);
-  if(pick===q.正解){
-    state.correct++;
-    state.wrong=state.wrong.filter(id=>id!==q.id);
-  }else if(!state.wrong.includes(q.id)) state.wrong.push(q.id);
+  run.tried??=[];
+  if(!run.tried.length){
+    state.count++;
+    if(!state.seen.includes(q.id))state.seen.push(q.id);
+    if(pick===q.正解){
+      state.correct++;
+      state.wrong=state.wrong.filter(id=>id!==q.id);
+    }else if(!state.wrong.includes(q.id))state.wrong.push(q.id);
+  }
+  if(pick!==q.正解){
+    run.tried.push(pick);
+    save();
+    return markWrong(run);
+  }
+  run.choices.push(run.tried[0]??pick);
   save();
   feedback(run);
 }
+function markWrong(run){
+  const buttons=document.querySelectorAll(".option");
+  for(const n of run.tried){
+    const btn=buttons[n-1];
+    if(btn.disabled)continue;
+    btn.disabled=true;
+    btn.classList.add("wrong");
+    btn.insertAdjacentHTML("beforeend",'<span class="mark" aria-label="不正解">×</span>');
+  }
+  $("after").innerHTML='<p class="again" role="status">もう一度選んでください。</p>';
+}
 function feedback(run){
-  const q=current(run),pick=run.choices.at(-1),ok=pick===q.正解;
+  const q=current(run),ok=run.choices.at(-1)===q.正解;
+  if(!ok)markWrong({tried:run.tried?.length?run.tried:[run.choices.at(-1)]});
   document.querySelectorAll(".option").forEach((button,j)=>{
     button.disabled=true;
-    const right=j+1===q.正解;
-    if(right||j+1===pick){
-      button.classList.add(right?"right":"wrong");
-      button.insertAdjacentHTML("beforeend",`<span class="mark">${right?"○":"×"}</span>`);
+    if(j+1===q.正解){
+      button.classList.add("right");
+      button.insertAdjacentHTML("beforeend",'<span class="mark" aria-label="正解">○</span>');
     }
   });
   document.querySelectorAll(".step")[run.ids.length-1].className="step "+(ok?"ok":"miss");
-  $("after").innerHTML=`<section class="feedback panel" tabindex="-1">
-    <h2 class="verdict ${ok?"right":"wrong"}">${ok?"○ 正解！":"× 不正解"}</h2>${solution(q)}</section>
+  $("after").innerHTML=`<section class="feedback panel">
+    <h2 class="verdict right" role="status">○ 正解！</h2>${solution(q)}</section>
     <div class="next">${action("next",run.ids.length===run.total?"結果を見る":"次の問題へ")}</div>`;
-  const panel=document.querySelector(".feedback");
-  panel.focus({preventScroll:true});
-  panel.scrollIntoView({block:"start"});
+  typeset($("after"));
 }
 function next(run){
   if(!run||run.ids.length!==run.choices.length)return;
@@ -5265,7 +5346,7 @@ function next(run){
   delete state.runs[run.mode];
   state.active=null;
   save();
-  render(`<section class="content"><div class="panel result">
+  render(`<section class="content"><div class="panel result"><p class="small">最初の回答で採点</p>
     <p>${modeTitle(run.mode)}の結果</p>
     <h1>${run.total}問中<b>${run.total-missed.length}</b>問正解</h1>
     ${missed.length?"":"<strong class='accent'>全問正解です！</strong>"}
@@ -5276,8 +5357,8 @@ function next(run){
     <h2>まちがえた問題（${missed.length}問）</h2>
     ${missed.map(id=>{
       const q=byId[id],j=run.ids.indexOf(id),pick=run.choices[j];
-      return `<details class="panel q${q.大問}"><summary>${j+1}問目　大問${q.大問}　${q.分野}<div class="small">${q.パターン}　選択 (${pick}) ／ 正解 (${q.正解})</div></summary>
-      ${promptHTML(q)}<p>あなたの答え　(${pick}) ${q.html.選択肢[pick-1]}</p><div class="feedback">${solution(q)}</div></details>`;
+      return `<details class="panel q${q.大問}"><summary>${j+1}問目　大問${q.大問}　${q.分野}<div class="small">${q.パターン}　初回 (${pick}) ／ 正解 (${q.正解})</div></summary>
+      ${promptHTML(q)}<p>最初の答え　(${pick}) ${q.html.選択肢[pick-1]}</p><div class="feedback">${solution(q)}</div></details>`;
     }).join("")}</section>`);
   if(review.length)document.querySelector('[data-act="retry"]').onclick=()=>start("review",review);
 }
@@ -5287,7 +5368,7 @@ function popup(title,text,reset=false){
   modal.showModal();
 }
 function help(){
-  popup("使い方","<b>10問チャレンジ</b><br>大問11から20まで順番に1問ずつ。各大問で10種類すべてが出るまで同じ問題は出ません。</p><p><b>分野別練習</b><br>選んだ大問の10問をランダムに出題します。チャレンジとは別に進み、どちらも続きから解けます。</p><p><b>復習</b><br>まちがえた問題を解き直せます。正解すると復習の対象から外れます。</p><p>解答数と正答率には復習も含みます。「解いた問題」は同じ問題を1回だけ数えます。");
+  popup("使い方","<b>10問チャレンジ</b><br>大問11から20まで順番に1問ずつ。各大問で10種類すべてが出るまで同じ問題は出ません。</p><p><b>分野別練習</b><br>選んだ大問の10問をランダムに出題します。チャレンジとは別に進み、どちらも続きから解けます。</p><p><b>復習</b><br>まちがえた問題を解き直せます。最初の回答で正解すると復習の対象から外れます。</p><p>成績は最初の回答で決まります。正解したら下にスクロールして解説を確認できます。「解いた問題」は同じ問題を1回だけ数えます。");
 }
 $("brand").onclick=goHome;
 document.addEventListener("click",e=>{
@@ -5314,7 +5395,5 @@ window.addEventListener("storage",event=>{
   restore();
 });
 restore();
-
-
 </script>
 </body></html>
